@@ -9,3 +9,39 @@
 }
 
 html,body{font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+
+/* ---- Modo oscuro: valores por defecto globales ----
+   Cubren lo que no lleva clases propias: el fondo del documento, los
+   controles nativos y los campos de formulario. Los selectores usan :where()
+   para tener la misma especificidad que el plugin de formularios, de modo que
+   cualquier clase utilitaria (bg-*, border-*, dark:*) de un componente gana. */
+@layer base {
+  html.dark {
+    color-scheme: dark;
+    background-color: theme('colors.black');
+    color: theme('colors.zinc.100');
+  }
+
+  :where(html.dark) :is([type='text'], [type='email'], [type='url'], [type='password'], [type='number'], [type='date'], [type='datetime-local'], [type='month'], [type='search'], [type='tel'], [type='time'], [type='week']),
+  :where(html.dark) input:where(:not([type])),
+  :where(html.dark) select,
+  :where(html.dark) textarea {
+    background-color: theme('colors.zinc.800');
+    border-color: theme('colors.zinc.700');
+    color: theme('colors.zinc.100');
+  }
+
+  :where(html.dark) :is(input, textarea)::placeholder {
+    color: theme('colors.zinc.500');
+  }
+
+  :where(html.dark) :is([type='checkbox'], [type='radio']) {
+    background-color: theme('colors.zinc.800');
+    border-color: theme('colors.zinc.600');
+  }
+
+  :where(html.dark) :is([type='checkbox'], [type='radio']):checked {
+    background-color: currentColor;
+    border-color: transparent;
+  }
+}

@@ -172,7 +172,7 @@ onUnmounted(() => {
                     </div>
 
                     <div class="p-4 sm:p-6">
-                        <div class="grid grid-cols-7 gap-2 text-center text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-500">
+                        <div class="grid grid-cols-7 gap-2 text-center text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">
                             <div v-for="label in calendarWeekdayLabels" :key="label" class="rounded bg-gray-50 py-2 dark:bg-zinc-900">{{ label }}</div>
                         </div>
 
@@ -182,7 +182,7 @@ onUnmounted(() => {
                                 :key="day.key"
                                 class="min-h-28 rounded-lg border p-2 text-left transition"
                                 :class="[
-                                    day.inCurrentMonth ? 'border-gray-200 bg-white dark:border-zinc-700 dark:bg-zinc-900' : 'border-gray-100 bg-gray-50/70 text-gray-400 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-500',
+                                    day.inCurrentMonth ? 'border-gray-200 bg-white dark:border-zinc-700 dark:bg-zinc-900' : 'border-gray-100 bg-gray-50/70 text-gray-400 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400',
                                     selectedCalendarDate === day.key ? 'ring-2 ring-blue-300 dark:ring-blue-500' : '',
                                 ]"
                                 role="button"
@@ -211,7 +211,7 @@ onUnmounted(() => {
                                     >
                                         {{ workout.title }}
                                     </div>
-                                    <p v-if="day.workouts.length > 2" class="px-1 text-[10px] text-gray-500 dark:text-zinc-500">+{{ day.workouts.length - 2 }} más</p>
+                                    <p v-if="day.workouts.length > 2" class="px-1 text-[10px] text-gray-500 dark:text-zinc-400">+{{ day.workouts.length - 2 }} más</p>
                                 </div>
                             </div>
                         </div>
@@ -226,7 +226,7 @@ onUnmounted(() => {
                                 </div>
                             </div>
 
-                            <div v-if="selectedDayWorkouts.length === 0" class="text-sm text-gray-500 dark:text-zinc-500">
+                            <div v-if="selectedDayWorkouts.length === 0" class="text-sm text-gray-500 dark:text-zinc-400">
                                 No hay entrenamientos programados en este día.
                             </div>
 

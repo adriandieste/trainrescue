@@ -29,7 +29,7 @@ function enviarFormulario() {
 
     <GeneralLayout>
         <template #header>
-            <h2 class="text-xl font-semibold leading-tight text-gray-800">
+            <h2 class="text-xl font-semibold leading-tight text-gray-800 dark:text-zinc-100">
                 Editar Club Deportivo
             </h2>
         </template>

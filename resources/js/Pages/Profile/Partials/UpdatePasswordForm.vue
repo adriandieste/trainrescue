@@ -36,11 +36,11 @@ const actualizarContrasena = () => {
 <template>
     <section>
         <header>
-            <h2 class="text-lg font-medium text-gray-900">
+            <h2 class="text-lg font-medium text-gray-900 dark:text-zinc-100">
                 Cambiar contraseña
             </h2>
 
-            <p class="mt-1 text-sm text-gray-600">
+            <p class="mt-1 text-sm text-gray-600 dark:text-zinc-300">
                 Usa una contraseña robusta para proteger tu cuenta.
             </p>
         </header>
@@ -78,7 +78,7 @@ const actualizarContrasena = () => {
 
                 <InputError :message="form.errors.password" class="mt-2" />
 
-                <p class="mt-2 text-xs text-gray-500">
+                <p class="mt-2 text-xs text-gray-500 dark:text-zinc-400">
                     Debe tener al menos 8 caracteres e incluir mayúscula, minúscula, número y símbolo.
                 </p>
             </div>
@@ -114,7 +114,7 @@ const actualizarContrasena = () => {
                 >
                     <p
                         v-if="form.recentlySuccessful"
-                        class="text-sm text-gray-600"
+                        class="text-sm text-gray-600 dark:text-zinc-300"
                     >
                         Guardado.
                     </p>

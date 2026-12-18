@@ -63,7 +63,7 @@ const submit = () => form.post(route('register'), { onFinish: () => form.reset('
             </button>
 
             <p class="text-center text-sm text-slate-500 dark:text-zinc-400 pt-2">
-                ¿Ya tienes cuenta? <Link :href="route('login')" class="text-red-500 font-bold hover:underline">Inicia sesión</Link>
+                ¿Ya tienes cuenta? <Link :href="route('login')" class="text-red-500 font-bold hover:underline dark:text-red-400">Inicia sesión</Link>
             </p>
         </form>
     </AuthLayout>

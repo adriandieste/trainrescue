@@ -75,7 +75,7 @@ const pastWorkouts = computed(() => {
                         <p class="mt-1 text-sm text-gray-600 dark:text-zinc-400">Sesiones programadas por tu entrenador. Expande cada sesión para ver el detalle de todos los ejercicios, series, metros y descansos.</p>
                     </div>
 
-                    <div v-if="upcomingWorkouts.length === 0" class="p-6 text-center text-sm text-gray-500 dark:text-zinc-500">
+                    <div v-if="upcomingWorkouts.length === 0" class="p-6 text-center text-sm text-gray-500 dark:text-zinc-400">
                         <p>No hay entrenamientos programados próximamente.</p>
                     </div>
 
@@ -157,19 +157,19 @@ const pastWorkouts = computed(() => {
 
                                             <!-- Parámetros técnicos -->
                                             <div class="grid gap-2 sm:grid-cols-3">
-                                                <div class="rounded bg-blue-50 px-3 py-2">
-                                                    <p class="text-xs font-medium text-blue-700">Series</p>
-                                                    <p class="text-base font-semibold text-blue-900">{{ exercise.sets }}</p>
+                                                <div class="rounded bg-blue-50 px-3 py-2 dark:bg-blue-500/10">
+                                                    <p class="text-xs font-medium text-blue-700 dark:text-blue-300">Series</p>
+                                                    <p class="text-base font-semibold text-blue-900 dark:text-blue-300">{{ exercise.sets }}</p>
                                                 </div>
 
-                                                <div v-if="exercise.meters" class="rounded bg-purple-50 px-3 py-2">
-                                                    <p class="text-xs font-medium text-purple-700">Metros</p>
-                                                    <p class="text-base font-semibold text-purple-900">{{ exercise.meters }}m</p>
+                                                <div v-if="exercise.meters" class="rounded bg-purple-50 px-3 py-2 dark:bg-purple-500/10">
+                                                    <p class="text-xs font-medium text-purple-700 dark:text-purple-300">Metros</p>
+                                                    <p class="text-base font-semibold text-purple-900 dark:text-purple-300">{{ exercise.meters }}m</p>
                                                 </div>
 
-                                                <div v-if="exercise.rest_seconds" class="rounded bg-orange-50 px-3 py-2">
-                                                    <p class="text-xs font-medium text-orange-700">Descanso</p>
-                                                    <p class="text-base font-semibold text-orange-900">{{ exercise.rest_seconds }}s</p>
+                                                <div v-if="exercise.rest_seconds" class="rounded bg-orange-50 px-3 py-2 dark:bg-orange-500/10">
+                                                    <p class="text-xs font-medium text-orange-700 dark:text-orange-300">Descanso</p>
+                                                    <p class="text-base font-semibold text-orange-900 dark:text-orange-300">{{ exercise.rest_seconds }}s</p>
                                                 </div>
                                             </div>
 
@@ -191,7 +191,7 @@ const pastWorkouts = computed(() => {
                     <details>
                         <summary class="cursor-pointer border-b border-gray-200 p-6 hover:bg-gray-50 transition dark:border-zinc-800 dark:hover:bg-zinc-900/50">
                             <span class="text-base font-semibold text-gray-700 dark:text-zinc-200">Historial de entrenamientos</span>
-                            <span class="ml-2 text-sm text-gray-400 dark:text-zinc-500">({{ pastWorkouts.length }})</span>
+                            <span class="ml-2 text-sm text-gray-400 dark:text-zinc-400">({{ pastWorkouts.length }})</span>
                         </summary>
 
                         <div class="divide-y divide-gray-100 dark:divide-zinc-800">
@@ -212,7 +212,7 @@ const pastWorkouts = computed(() => {
                                     <div class="flex-1">
                                         <h3 class="text-sm font-semibold text-gray-900 dark:text-zinc-100">{{ workout.title }}</h3>
                                         <div class="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-                                            <p class="text-xs font-medium text-gray-500 dark:text-zinc-500">
+                                            <p class="text-xs font-medium text-gray-500 dark:text-zinc-400">
                                                 📅 {{ formatDate(workout.workout_date) }}
                                             </p>
                                             <span :class="`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${statusColor(workout.completion_status)}`">
@@ -262,19 +262,19 @@ const pastWorkouts = computed(() => {
 
                                                 <!-- Parámetros técnicos -->
                                                 <div class="grid gap-2 sm:grid-cols-3">
-                                                    <div class="rounded bg-blue-50 px-3 py-2">
-                                                        <p class="text-xs font-medium text-blue-700">Series</p>
-                                                        <p class="text-base font-semibold text-blue-900">{{ exercise.sets }}</p>
+                                                    <div class="rounded bg-blue-50 px-3 py-2 dark:bg-blue-500/10">
+                                                        <p class="text-xs font-medium text-blue-700 dark:text-blue-300">Series</p>
+                                                        <p class="text-base font-semibold text-blue-900 dark:text-blue-300">{{ exercise.sets }}</p>
                                                     </div>
 
-                                                    <div v-if="exercise.meters" class="rounded bg-purple-50 px-3 py-2">
-                                                        <p class="text-xs font-medium text-purple-700">Metros</p>
-                                                        <p class="text-base font-semibold text-purple-900">{{ exercise.meters }}m</p>
+                                                    <div v-if="exercise.meters" class="rounded bg-purple-50 px-3 py-2 dark:bg-purple-500/10">
+                                                        <p class="text-xs font-medium text-purple-700 dark:text-purple-300">Metros</p>
+                                                        <p class="text-base font-semibold text-purple-900 dark:text-purple-300">{{ exercise.meters }}m</p>
                                                     </div>
 
-                                                    <div v-if="exercise.rest_seconds" class="rounded bg-orange-50 px-3 py-2">
-                                                        <p class="text-xs font-medium text-orange-700">Descanso</p>
-                                                        <p class="text-base font-semibold text-orange-900">{{ exercise.rest_seconds }}s</p>
+                                                    <div v-if="exercise.rest_seconds" class="rounded bg-orange-50 px-3 py-2 dark:bg-orange-500/10">
+                                                        <p class="text-xs font-medium text-orange-700 dark:text-orange-300">Descanso</p>
+                                                        <p class="text-base font-semibold text-orange-900 dark:text-orange-300">{{ exercise.rest_seconds }}s</p>
                                                     </div>
                                                 </div>
 
@@ -294,7 +294,7 @@ const pastWorkouts = computed(() => {
 
                 <!-- Vacío -->
                 <div v-if="entrenamientos.length === 0" class="overflow-hidden bg-white shadow-sm sm:rounded-lg p-12 text-center dark:border dark:border-zinc-800 dark:bg-zinc-950">
-                    <svg class="mx-auto h-12 w-12 text-gray-400 dark:text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="mx-auto h-12 w-12 text-gray-400 dark:text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                     </svg>
                     <h3 class="mt-4 text-lg font-semibold text-gray-900 dark:text-zinc-100">No tienes entrenamientos asignados</h3>

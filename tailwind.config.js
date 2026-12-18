@@ -1,5 +1,6 @@
 import defaultTheme from 'tailwindcss/defaultTheme';
 import forms from '@tailwindcss/forms';
+import colors from 'tailwindcss/colors';
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -19,6 +20,16 @@ export default {
                     dark: '#0056b3',
                 },
                 accent: '#ff6b35',
+                // La escala zinc solo se usa en el modo oscuro (clases dark:*).
+                // Los tonos más oscuros se aclaran un poco para que las
+                // tarjetas (950), los bloques anidados (900) y los bordes (800)
+                // se distingan del fondo negro de la página.
+                zinc: {
+                    ...colors.zinc,
+                    800: '#2e2e34',
+                    900: '#1f1f23',
+                    950: '#151518',
+                },
                 neutral: {
                     50: '#f8f9fa',
                     100: '#e9ecef',

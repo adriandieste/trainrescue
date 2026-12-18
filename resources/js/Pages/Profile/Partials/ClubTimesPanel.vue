@@ -47,15 +47,15 @@ const selectedAthlete = computed(() => filteredAthletes.value.find((athlete) => 
 
 function medalInfo(rank) {
     if (rank === 1) {
-        return { label: 'Oro', className: 'border-amber-200 bg-amber-100 text-amber-800' };
+        return { label: 'Oro', className: 'border-amber-200 bg-amber-100 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300' };
     }
 
     if (rank === 2) {
-        return { label: 'Plata', className: 'border-slate-200 bg-slate-100 text-slate-700' };
+        return { label: 'Plata', className: 'border-slate-200 bg-slate-100 text-slate-700 dark:border-zinc-800 dark:bg-zinc-800 dark:text-zinc-200' };
     }
 
     if (rank === 3) {
-        return { label: 'Bronce', className: 'border-orange-200 bg-orange-100 text-orange-800' };
+        return { label: 'Bronce', className: 'border-orange-200 bg-orange-100 text-orange-800 dark:border-orange-500/30 dark:bg-orange-500/15 dark:text-orange-300' };
     }
 
     return null;
@@ -215,7 +215,7 @@ watch(viewMode, (mode) => {
                 </div>
             </div>
 
-            <div v-if="rankingRows.length === 0" class="p-6 text-sm text-slate-500 dark:text-zinc-500">
+            <div v-if="rankingRows.length === 0" class="p-6 text-sm text-slate-500 dark:text-zinc-400">
                 No hay marcas que coincidan con los filtros actuales.
             </div>
 
@@ -257,7 +257,7 @@ watch(viewMode, (mode) => {
                                     </div>
                                     <div>
                                         <p class="font-semibold text-slate-900 dark:text-zinc-100">{{ row.athlete.name }}</p>
-                                        <p class="text-xs text-slate-500 dark:text-zinc-500">{{ formatGroupNames(row.athlete) }}</p>
+                                        <p class="text-xs text-slate-500 dark:text-zinc-400">{{ formatGroupNames(row.athlete) }}</p>
                                     </div>
                                 </div>
                             </td>
@@ -283,11 +283,11 @@ watch(viewMode, (mode) => {
                 </div>
             </div>
 
-            <div v-if="!selectedAthlete" class="p-6 text-sm text-slate-500 dark:text-zinc-500">
+            <div v-if="!selectedAthlete" class="p-6 text-sm text-slate-500 dark:text-zinc-400">
                 No hay socorristas disponibles con los filtros actuales.
             </div>
 
-            <div v-else-if="athleteRows.length === 0" class="p-6 text-sm text-slate-500 dark:text-zinc-500">
+            <div v-else-if="athleteRows.length === 0" class="p-6 text-sm text-slate-500 dark:text-zinc-400">
                 No hay pruebas oficiales configuradas todavia.
             </div>
 

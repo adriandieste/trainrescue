@@ -904,7 +904,7 @@ function formatTargetScope(scope) {
                     <button
                         type="button"
                         class="rounded-lg px-4 py-2 text-sm font-semibold transition"
-                        :class="activeTab === 'entrenos' ? 'bg-slate-800 text-white dark:bg-zinc-800' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800'"
+                        :class="activeTab === 'entrenos' ? 'bg-slate-800 text-white dark:bg-blue-600 dark:text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800'"
                         @click="switchTab('entrenos')"
                     >
                         Entrenos
@@ -939,7 +939,7 @@ function formatTargetScope(scope) {
                         </div>
                         <button
                             type="button"
-                            class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-900"
+                            class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-900 dark:bg-zinc-700 dark:hover:bg-zinc-600"
                             @click="toggleTrainingForm"
                         >
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -961,7 +961,7 @@ function formatTargetScope(scope) {
                                 :class="entrenamientoForm.errors.title ? 'border-red-300 focus:border-red-500 focus:ring-red-500' : 'border-gray-300 focus:border-blue-500 focus:ring-blue-500'"
                                 placeholder="Ej: Entrenamiento de Resistencia"
                             >
-                            <p v-if="entrenamientoForm.errors.title" class="mt-1 text-xs text-red-600">{{ entrenamientoForm.errors.title }}</p>
+                            <p v-if="entrenamientoForm.errors.title" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ entrenamientoForm.errors.title }}</p>
                         </div>
 
                         <div>
@@ -973,11 +973,11 @@ function formatTargetScope(scope) {
                                 class="w-full rounded-lg border bg-white px-3 py-2 text-sm text-gray-900 focus:ring-2 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
                                 :class="[
                                     entrenamientoForm.errors.workout_date ? 'border-red-300 focus:border-red-500 focus:ring-red-500' : 'border-gray-300 focus:border-blue-500 focus:ring-blue-500',
-                                    entrenamientoForm.is_template ? 'cursor-not-allowed bg-gray-100 text-gray-500 dark:bg-zinc-800 dark:text-zinc-500' : '',
+                                    entrenamientoForm.is_template ? 'cursor-not-allowed bg-gray-100 text-gray-500 dark:bg-zinc-800 dark:text-zinc-400' : '',
                                 ]"
                             >
-                            <p v-if="entrenamientoForm.errors.workout_date" class="mt-1 text-xs text-red-600">{{ entrenamientoForm.errors.workout_date }}</p>
-                            <p v-if="entrenamientoForm.is_template" class="mt-1 text-xs text-gray-500 dark:text-zinc-500">Las plantillas no se asignan a una fecha concreta.</p>
+                            <p v-if="entrenamientoForm.errors.workout_date" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ entrenamientoForm.errors.workout_date }}</p>
+                            <p v-if="entrenamientoForm.is_template" class="mt-1 text-xs text-gray-500 dark:text-zinc-400">Las plantillas no se asignan a una fecha concreta.</p>
                         </div>
                     </div>
 
@@ -987,7 +987,7 @@ function formatTargetScope(scope) {
                                 <input
                                     v-model="entrenamientoForm.is_template"
                                     type="checkbox"
-                                    class="rounded border-indigo-300 text-indigo-600 focus:ring-indigo-500"
+                                    class="rounded border-indigo-300 text-indigo-600 focus:ring-indigo-500 dark:text-indigo-400"
                                 >
                                 <span class="text-sm font-semibold text-indigo-900 dark:text-indigo-300">Guardar como plantilla</span>
                             </label>
@@ -1022,7 +1022,7 @@ function formatTargetScope(scope) {
                             <option v-if="hasClub" value="club">Todo mi club</option>
                             <option v-if="hasClub" value="grupo">Grupo específico del club</option>
                         </select>
-                        <p v-if="entrenamientoForm.errors.target_scope" class="mt-1 text-xs text-red-600">{{ entrenamientoForm.errors.target_scope }}</p>
+                        <p v-if="entrenamientoForm.errors.target_scope" class="mt-1 text-xs text-red-600 dark:text-red-400">{{ entrenamientoForm.errors.target_scope }}</p>
                     </div>
 
                     <!-- Selector de miembros del grupo -->
@@ -1076,12 +1076,12 @@ function formatTargetScope(scope) {
                                         type="checkbox"
                                         :value="member.id"
                                         v-model="entrenamientoForm.assigned_user_ids"
-                                        class="rounded border-gray-300 text-purple-600 focus:ring-purple-500 dark:border-zinc-700 dark:bg-zinc-900"
+                                        class="rounded border-gray-300 text-purple-600 focus:ring-purple-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-purple-400"
                                     >
                                     <span class="flex-1 text-sm text-gray-800 dark:text-zinc-200">{{ member.name }}</span>
                                     <span
                                         class="rounded-full px-1.5 py-0.5 text-[10px] font-semibold"
-                                        :class="member.role_label === 'Entrenador' ? 'bg-amber-100 text-amber-700' : 'bg-blue-100 text-blue-700'"
+                                        :class="member.role_label === 'Entrenador' ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300' : 'bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'"
                                     >
                                         {{ member.role_label }}
                                     </span>
@@ -1090,13 +1090,13 @@ function formatTargetScope(scope) {
                             <div class="mt-2 flex items-center gap-1 text-xs">
                                 <span
                                     class="font-medium"
-                                    :class="entrenamientoForm.assigned_user_ids.length === 0 ? 'text-red-600' : 'text-green-700'"
+                                    :class="entrenamientoForm.assigned_user_ids.length === 0 ? 'text-red-600 dark:text-red-400' : 'text-green-700 dark:text-green-300'"
                                 >
                                     {{ entrenamientoForm.assigned_user_ids.length }}
                                     {{ entrenamientoForm.assigned_user_ids.length === 1 ? 'atleta seleccionado' : 'atletas seleccionados' }}
                                 </span>
                             </div>
-                            <p v-if="entrenamientoForm.errors.assigned_user_ids" class="mt-1 text-xs text-red-600">
+                            <p v-if="entrenamientoForm.errors.assigned_user_ids" class="mt-1 text-xs text-red-600 dark:text-red-400">
                                 {{ entrenamientoForm.errors.assigned_user_ids }}
                             </p>
                         </div>
@@ -1105,10 +1105,10 @@ function formatTargetScope(scope) {
                     <div class="rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
                         <div class="mb-3 flex items-center justify-between gap-2">
                             <h3 class="text-sm font-semibold uppercase tracking-wide text-gray-600 dark:text-zinc-400">Ejercicios del entrenamiento</h3>
-                            <span class="text-xs text-gray-500 dark:text-zinc-500">{{ entrenamientoForm.exercises.length }} {{ entrenamientoForm.exercises.length === 1 ? 'ejercicio' : 'ejercicios' }}</span>
+                            <span class="text-xs text-gray-500 dark:text-zinc-400">{{ entrenamientoForm.exercises.length }} {{ entrenamientoForm.exercises.length === 1 ? 'ejercicio' : 'ejercicios' }}</span>
                         </div>
 
-                        <div v-if="entrenamientoForm.exercises.length === 0" class="rounded-lg border border-dashed border-gray-300 bg-white p-4 text-sm text-gray-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-500">
+                        <div v-if="entrenamientoForm.exercises.length === 0" class="rounded-lg border border-dashed border-gray-300 bg-white p-4 text-sm text-gray-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400">
                             Agrega ejercicios desde el aprartado de ejercicios para construir el entrenamiento.
                         </div>
 
@@ -1127,7 +1127,7 @@ function formatTargetScope(scope) {
                                 <div class="mb-3 flex items-center justify-between gap-2">
                                     <!-- Drag handle + name -->
                                     <div class="flex items-center gap-2 min-w-0">
-                                        <span class="cursor-grab shrink-0 text-gray-300 hover:text-gray-500 dark:text-zinc-600 dark:hover:text-zinc-400" title="Arrastrar para reordenar">
+                                        <span class="cursor-grab shrink-0 text-gray-300 hover:text-gray-500 dark:text-zinc-500 dark:hover:text-zinc-400" title="Arrastrar para reordenar">
                                             <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
                                                 <path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"/>
                                             </svg>
@@ -1136,7 +1136,7 @@ function formatTargetScope(scope) {
                                             <p class="text-sm font-semibold text-gray-900 dark:text-zinc-100">{{ index + 1 }}. {{ item.name }}</p>
                                             <span
                                                 class="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold"
-                                                :class="item.source === 'custom' ? 'bg-violet-100 text-violet-700' : 'bg-blue-100 text-blue-700'"
+                                                :class="item.source === 'custom' ? 'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300' : 'bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'"
                                             >
                                                 {{ sourceLabel(item.source) }}
                                             </span>
@@ -1147,7 +1147,7 @@ function formatTargetScope(scope) {
                                         <button
                                             type="button"
                                             :disabled="index === 0"
-                                            class="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-300"
+                                            class="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-300"
                                             title="Subir"
                                             @click="moveExerciseUp(index)"
                                         >
@@ -1156,7 +1156,7 @@ function formatTargetScope(scope) {
                                         <button
                                             type="button"
                                             :disabled="index === entrenamientoForm.exercises.length - 1"
-                                            class="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-300"
+                                            class="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 disabled:opacity-30 disabled:cursor-not-allowed dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-300"
                                             title="Bajar"
                                             @click="moveExerciseDown(index)"
                                         >
@@ -1164,7 +1164,7 @@ function formatTargetScope(scope) {
                                         </button>
                                         <button
                                             type="button"
-                                            class="ml-1 rounded-lg border border-red-200 bg-red-50 p-1.5 text-red-600 transition hover:bg-red-100"
+                                            class="ml-1 rounded-lg border border-red-200 bg-red-50 p-1.5 text-red-600 transition hover:bg-red-100 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-400 dark:hover:bg-red-500/15"
                                             title="Eliminar ejercicio"
                                             @click="requestRemoveExercise(index)"
                                         >
@@ -1181,9 +1181,9 @@ function formatTargetScope(scope) {
                                             type="number"
                                             min="1"
                                             class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm focus:ring-2"
-                                            :class="(!item.sets || item.sets < 1) ? 'border-red-400 focus:border-red-500 focus:ring-red-300' : 'border-gray-300 focus:border-blue-500 focus:ring-blue-300'"
+                                            :class="(!item.sets || item.sets < 1) ? 'border-red-400 focus:border-red-500 focus:ring-red-300' : 'border-gray-300 focus:border-blue-500 focus:ring-blue-300 dark:border-zinc-700'"
                                         >
-                                        <span v-if="!item.sets || item.sets < 1" class="text-red-500 text-[10px]">Mínimo 1 serie</span>
+                                        <span v-if="!item.sets || item.sets < 1" class="text-red-500 text-[10px] dark:text-red-400">Mínimo 1 serie</span>
                                     </label>
                                     <label class="text-xs font-medium text-gray-600 dark:text-zinc-400">
                                         Metros
@@ -1192,7 +1192,7 @@ function formatTargetScope(scope) {
                                             type="number"
                                             min="1"
                                             placeholder="Opcional"
-                                            class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-300"
+                                            class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-300 dark:border-zinc-700"
                                         >
                                     </label>
                                     <label class="text-xs font-medium text-gray-600 dark:text-zinc-400">
@@ -1202,15 +1202,15 @@ function formatTargetScope(scope) {
                                             type="number"
                                             min="0"
                                             placeholder="Opcional"
-                                            class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-300"
+                                            class="mt-1 w-full rounded-lg border border-gray-300 px-2 py-1.5 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-300 dark:border-zinc-700"
                                         >
                                     </label>
                                 </div>
                             </div>
                         </div>
 
-                        <p v-if="entrenamientoForm.errors.exercises" class="mt-2 text-xs text-red-600">{{ entrenamientoForm.errors.exercises }}</p>
-                        <p v-if="isTrainingInvalid && !entrenamientoForm.processing" class="mt-2 text-xs text-amber-700">
+                        <p v-if="entrenamientoForm.errors.exercises" class="mt-2 text-xs text-red-600 dark:text-red-400">{{ entrenamientoForm.errors.exercises }}</p>
+                        <p v-if="isTrainingInvalid && !entrenamientoForm.processing" class="mt-2 text-xs text-amber-700 dark:text-amber-300">
                             Completa titulo, {{ entrenamientoForm.is_template ? 'al menos un ejercicio con series' : 'fecha y al menos un ejercicio con series' }}.
                         </p>
                     </div>
@@ -1219,7 +1219,7 @@ function formatTargetScope(scope) {
                         <button
                             type="submit"
                             :disabled="entrenamientoForm.processing || isTrainingInvalid"
-                            class="inline-flex items-center rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-900 disabled:opacity-50"
+                            class="inline-flex items-center rounded-lg bg-slate-800 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-900 dark:bg-zinc-700 dark:hover:bg-zinc-600 disabled:opacity-50"
                         >
                             <span v-if="entrenamientoForm.processing">Guardando...</span>
                             <span v-else>
@@ -1239,26 +1239,26 @@ function formatTargetScope(scope) {
                         </div>
                         <button
                             type="button"
-                            class="inline-flex items-center justify-center rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-900"
+                            class="inline-flex items-center justify-center rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-900 dark:bg-zinc-700 dark:hover:bg-zinc-600"
                             @click="toggleTrainingForm"
                         >
                             {{ showCreateTrainingForm ? 'Ocultar' : 'Crear' }}
                         </button>
                         <div class="grid w-full gap-3 sm:grid-cols-2 lg:max-w-2xl">
                             <div>
-                                <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-500">Buscar</label>
+                                <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Buscar</label>
                                 <input
                                     v-model="entrenosSearch"
                                     type="text"
-                                    class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-slate-500 focus:ring-2 focus:ring-slate-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                                    class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-slate-500 focus:ring-2 focus:ring-slate-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-zinc-700 dark:focus:ring-zinc-700"
                                     placeholder="Ej: Resistencia, Potencia..."
                                 >
                             </div>
                             <div>
-                                <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-500">Destinatario</label>
+                                <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Destinatario</label>
                                 <select
                                     v-model="entrenosScopeFilter"
-                                    class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-slate-500 focus:ring-2 focus:ring-slate-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                                    class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-slate-500 focus:ring-2 focus:ring-slate-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-zinc-700 dark:focus:ring-zinc-700"
                                 >
                                     <option value="all">Todos</option>
                                     <option value="club">Todo el club</option>
@@ -1284,7 +1284,7 @@ function formatTargetScope(scope) {
                             <div class="flex items-start justify-between gap-3">
                                 <div class="min-w-0">
                                     <h3 class="truncate text-sm font-semibold text-gray-900 dark:text-zinc-100">{{ entrenamiento.title }}</h3>
-                                    <p class="mt-1 text-xs text-gray-500 dark:text-zinc-500">{{ entrenamiento.workout_date || 'Sin fecha' }} · {{ formatTargetScope(entrenamiento.target_scope) }}</p>
+                                    <p class="mt-1 text-xs text-gray-500 dark:text-zinc-400">{{ entrenamiento.workout_date || 'Sin fecha' }} · {{ formatTargetScope(entrenamiento.target_scope) }}</p>
                                 </div>
                                 <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-700 dark:bg-zinc-800 dark:text-zinc-300">
                                     {{ entrenamiento.exercises?.length ?? 0 }} ej.
@@ -1301,7 +1301,7 @@ function formatTargetScope(scope) {
                                 </button>
                                 <button
                                     type="button"
-                                    class="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-100"
+                                    class="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:bg-emerald-500/15"
                                     @click="duplicateTraining(entrenamiento)"
                                 >
                                     Duplicar
@@ -1343,7 +1343,7 @@ function formatTargetScope(scope) {
                     <!-- Filtros toolbar -->
                     <div class="mt-4 grid gap-3 md:grid-cols-4">
                         <div>
-                            <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-500">Origen</label>
+                            <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Origen</label>
                             <div class="flex gap-1">
                                 <button
                                     type="button"
@@ -1373,7 +1373,7 @@ function formatTargetScope(scope) {
                         </div>
 
                         <div>
-                            <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-500">Categoría</label>
+                            <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Categoría</label>
                             <select
                                 v-model="selectedCategory"
                                 class="w-full rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
@@ -1386,7 +1386,7 @@ function formatTargetScope(scope) {
                         </div>
 
                         <div class="md:col-span-2">
-                            <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-500">Buscar</label>
+                            <label class="mb-1 block text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Buscar</label>
                             <input
                                 v-model="search"
                                 type="text"
@@ -1445,7 +1445,7 @@ function formatTargetScope(scope) {
                             <h2 class="text-lg font-semibold text-gray-900 dark:text-zinc-100">{{ selectedExercise.name }}</h2>
                             <button
                                 type="button"
-                                class="text-gray-400 hover:text-gray-600 dark:text-zinc-500 dark:hover:text-zinc-300"
+                                class="text-gray-400 hover:text-gray-600 dark:text-zinc-400 dark:hover:text-zinc-300"
                                 @click="selectedExerciseId = null"
                             >
                                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -1553,7 +1553,7 @@ function formatTargetScope(scope) {
                                     <div class="min-w-0">
                                         <h4 class="truncate text-sm font-semibold text-indigo-900 dark:text-indigo-300">{{ plantilla.title }}</h4>
                                         <p class="mt-1 text-xs text-indigo-700 dark:text-indigo-400">{{ plantilla.exercises.length }} {{ plantilla.exercises.length === 1 ? 'ejercicio' : 'ejercicios' }} · {{ formatTargetScope(plantilla.target_scope) }}</p>
-                                        <p class="mt-1 text-[10px] font-semibold uppercase tracking-wide" :class="plantilla.is_public ? 'text-emerald-700' : 'text-slate-700'">
+                                        <p class="mt-1 text-[10px] font-semibold uppercase tracking-wide" :class="plantilla.is_public ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-700 dark:text-zinc-200'">
                                             {{ plantilla.is_public ? 'Publica' : 'Privada' }}
                                         </p>
                                     </div>
@@ -1632,8 +1632,8 @@ function formatTargetScope(scope) {
                 <div v-if="exerciseToDelete" class="fixed inset-0 z-50 flex items-center justify-center p-4">
                     <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="cancelDeleteExercise" />
                     <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl dark:border dark:border-zinc-800 dark:bg-zinc-950">
-                        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100">
-                            <svg class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100 dark:bg-red-500/15">
+                            <svg class="h-6 w-6 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
                             </svg>
                         </div>
@@ -1679,8 +1679,8 @@ function formatTargetScope(scope) {
                 <div v-if="pendingRemoveIndex !== null" class="fixed inset-0 z-50 flex items-center justify-center p-4">
                     <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="cancelRemoveExercise" />
                     <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl dark:border dark:border-zinc-800 dark:bg-zinc-950">
-                        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-amber-100">
-                            <svg class="h-6 w-6 text-amber-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-500/15">
+                            <svg class="h-6 w-6 text-amber-600 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
                             </svg>
                         </div>
@@ -1689,7 +1689,7 @@ function formatTargetScope(scope) {
                             Estas editando un entrenamiento ya guardado. Al guardar los cambios, este ejercicio sera eliminado permanentemente de la sesion.
                             <strong class="text-gray-900 dark:text-zinc-100">{{ pendingRemoveIndex !== null ? entrenamientoForm.exercises[pendingRemoveIndex]?.name : '' }}</strong>
                         </p>
-                        <p class="mt-2 text-xs text-amber-700 font-medium">El ejercicio seguira disponible en la biblioteca.</p>
+                        <p class="mt-2 text-xs text-amber-700 font-medium dark:text-amber-300">El ejercicio seguira disponible en la biblioteca.</p>
                         <div class="mt-6 flex gap-3">
                             <button
                                 type="button"

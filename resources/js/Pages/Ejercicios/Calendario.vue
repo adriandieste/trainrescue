@@ -380,7 +380,7 @@ watch(calendarDateFilter, (dateKey) => {
                 </div>
 
                 <div class="p-4 sm:p-6">
-                    <div class="grid grid-cols-7 gap-2 text-center text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-500">
+                    <div class="grid grid-cols-7 gap-2 text-center text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">
                         <div v-for="label in weekdayLabels" :key="label" class="rounded bg-gray-50 py-2 dark:bg-zinc-900">{{ label }}</div>
                     </div>
 
@@ -390,7 +390,7 @@ watch(calendarDateFilter, (dateKey) => {
                             :key="day.key"
                             class="min-h-28 rounded-lg border p-2 transition"
                             :class="[
-                                day.inCurrentMonth ? 'border-gray-200 bg-white dark:border-zinc-700 dark:bg-zinc-900' : 'border-gray-100 bg-gray-50/60 text-gray-400 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-500',
+                                day.inCurrentMonth ? 'border-gray-200 bg-white dark:border-zinc-700 dark:bg-zinc-900' : 'border-gray-100 bg-gray-50/60 text-gray-400 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400',
                                 dragOverDate === day.key ? 'border-blue-400 bg-blue-50 ring-2 ring-blue-300 dark:bg-blue-900/20 dark:ring-blue-500/50' : '',
                             ]"
                             @dragover="onDragOver($event, day.key)"
@@ -425,7 +425,7 @@ watch(calendarDateFilter, (dateKey) => {
                                 >
                                     {{ event.title }}
                                 </button>
-                                <p v-if="day.events.length > 3" class="px-1 text-[10px] font-medium text-gray-500 dark:text-zinc-500">
+                                <p v-if="day.events.length > 3" class="px-1 text-[10px] font-medium text-gray-500 dark:text-zinc-400">
                                     +{{ day.events.length - 3 }} mas
                                 </p>
                             </div>
@@ -444,8 +444,8 @@ watch(calendarDateFilter, (dateKey) => {
                         : 'border border-red-200 bg-red-50 text-red-800 dark:border-red-900/30 dark:bg-red-900/20 dark:text-red-400'
                 ]">
                     <div class="flex items-center gap-3 p-4">
-                        <span v-if="toastType === 'success'" class="text-green-600">✓</span>
-                        <span v-else class="text-red-600">✕</span>
+                        <span v-if="toastType === 'success'" class="text-green-600 dark:text-green-400">✓</span>
+                        <span v-else class="text-red-600 dark:text-red-400">✕</span>
                         <p class="text-sm font-medium">{{ toastMessage }}</p>
                     </div>
                 </div>
