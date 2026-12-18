@@ -33,7 +33,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', recalculateScale));
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
 
                 <div class="text-center lg:text-left text-white space-y-4">
-                    <div class="inline-flex p-3 bg-white/10 backdrop-blur-md rounded-2xl mb-2">
+                    <div class="inline-flex p-3 bg-white/10 backdrop-blur-md rounded-2xl mb-2 dark:bg-zinc-900/10">
                         <img src="/imagenes/trainrescue-logo-horizontal.png" alt="Logo" class="h-12 w-auto object-contain" />
                     </div>
                     <h1 class="text-4xl sm:text-5xl font-black tracking-tight drop-shadow-md">
@@ -45,7 +45,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', recalculateScale));
 
                     <div class="hidden lg:flex gap-4 mt-8">
                         <div class="h-1 w-20 bg-red-500 rounded-full"></div>
-                        <div class="h-1 w-10 bg-white/30 rounded-full"></div>
+                        <div class="h-1 w-10 bg-white/30 rounded-full dark:bg-zinc-900/30"></div>
                     </div>
                 </div>
 

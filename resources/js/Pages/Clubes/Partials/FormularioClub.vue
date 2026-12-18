@@ -68,9 +68,9 @@ function alCambiarLogo(event) {
 </script>
 
 <template>
-    <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg">
-        <div class="p-6 text-gray-900">
-            <p class="mb-6 text-sm text-gray-600">
+    <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-zinc-900">
+        <div class="p-6 text-gray-900 dark:text-zinc-100">
+            <p class="mb-6 text-sm text-gray-600 dark:text-zinc-300">
                 {{ intro }}
             </p>
 
@@ -94,7 +94,7 @@ function alCambiarLogo(event) {
                     <textarea
                         id="description"
                         v-model="form.description"
-                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-zinc-700"
                         rows="4"
                         placeholder="Describe tu club, historia, especialidades..."
                     />
@@ -105,7 +105,7 @@ function alCambiarLogo(event) {
                     <InputLabel for="logo" value="Logo del Club" />
 
                     <div class="mt-2 flex items-center gap-4">
-                        <div v-if="previsualizacionLogo" class="h-20 w-20 shrink-0 overflow-hidden rounded-lg border-2 border-gray-300">
+                        <div v-if="previsualizacionLogo" class="h-20 w-20 shrink-0 overflow-hidden rounded-lg border-2 border-gray-300 dark:border-zinc-700">
                             <img
                                 :src="previsualizacionLogo"
                                 alt="Logo preview"
@@ -116,7 +116,7 @@ function alCambiarLogo(event) {
                         <div class="flex flex-col gap-2">
                             <label
                                 for="logo"
-                                class="cursor-pointer rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 shadow-sm transition hover:bg-gray-50"
+                                class="cursor-pointer rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 shadow-sm transition hover:bg-gray-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800/50"
                             >
                                 Seleccionar logo
                             </label>
@@ -127,7 +127,7 @@ function alCambiarLogo(event) {
                                 accept="image/jpeg,image/png"
                                 @change="alCambiarLogo"
                             />
-                            <p class="text-xs text-gray-500">{{ logoHelpText }}</p>
+                            <p class="text-xs text-gray-500 dark:text-zinc-400">{{ logoHelpText }}</p>
                         </div>
                     </div>
 
@@ -152,7 +152,7 @@ function alCambiarLogo(event) {
                         leave-active-class="transition ease-in-out"
                         leave-to-class="opacity-0"
                     >
-                        <p v-if="form.recentlySuccessful" class="text-sm text-green-600">
+                        <p v-if="form.recentlySuccessful" class="text-sm text-green-600 dark:text-green-400">
                             {{ successMessage }}
                         </p>
                     </Transition>

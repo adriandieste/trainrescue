@@ -291,12 +291,12 @@ function removeMember() {
                                             </div>
                                             <div>
                                                 <p class="text-sm font-medium text-gray-900 dark:text-white">{{ result.name }}</p>
-                                                <p class="text-xs text-gray-500 dark:text-zinc-500">{{ result.email }}</p>
+                                                <p class="text-xs text-gray-500 dark:text-zinc-400">{{ result.email }}</p>
                                             </div>
                                         </div>
 
                                         <div class="flex items-center gap-3">
-                                            <span class="text-xs text-gray-500 dark:text-zinc-500">{{ result.status_label }}</span>
+                                            <span class="text-xs text-gray-500 dark:text-zinc-400">{{ result.status_label }}</span>
                                             <button
                                                 type="button"
                                                 class="inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium text-white transition"
@@ -334,12 +334,12 @@ function removeMember() {
                                         </div>
                                         <div>
                                             <p class="text-sm font-medium text-gray-900 dark:text-white">{{ invitation.invited_user.name }}</p>
-                                            <p class="text-xs text-gray-500 dark:text-zinc-500">{{ invitation.invited_user.email }}</p>
+                                            <p class="text-xs text-gray-500 dark:text-zinc-400">{{ invitation.invited_user.email }}</p>
                                         </div>
                                     </div>
                                     <div class="text-right">
                                         <span class="inline-block rounded-full bg-amber-200 dark:bg-amber-900 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:text-amber-400">Pendiente</span>
-                                        <p class="mt-0.5 text-xs text-gray-500 dark:text-zinc-500">{{ invitation.created_at }}</p>
+                                        <p class="mt-0.5 text-xs text-gray-500 dark:text-zinc-400">{{ invitation.created_at }}</p>
                                     </div>
                                 </div>
                             </div>
@@ -349,11 +349,11 @@ function removeMember() {
                             <table class="min-w-full divide-y divide-gray-200 dark:divide-zinc-800">
                                 <thead>
                                     <tr>
-                                        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-500">Miembro</th>
-                                        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-500">Email</th>
-                                        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-500">Rol</th>
-                                        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-500">% Asistencia</th>
-                                        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-500">Acciones</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Miembro</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Email</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Rol</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">% Asistencia</th>
+                                        <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-gray-100 dark:divide-zinc-800 bg-white dark:bg-zinc-950">
@@ -374,15 +374,15 @@ function removeMember() {
                                         </td>
                                         <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-600 dark:text-zinc-400">{{ member.email }}</td>
                                         <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-700 dark:text-zinc-300">{{ member.role_label }}</td>
-                                        <td class="px-4 py-4 text-sm text-gray-700">
+                                        <td class="px-4 py-4 text-sm text-gray-700 dark:text-zinc-200">
                                             <div class="min-w-[170px] max-w-[220px]">
                                                 <div class="mb-1 flex items-center justify-between gap-3 text-xs font-semibold">
-                                                    <span class="text-gray-900">{{ member.attendance_rate }}%</span>
-                                                    <span class="text-gray-500">
+                                                    <span class="text-gray-900 dark:text-zinc-100">{{ member.attendance_rate }}%</span>
+                                                    <span class="text-gray-500 dark:text-zinc-400">
                                                         {{ member.attendance_completed_sessions }}/{{ member.attendance_eligible_sessions }}
                                                     </span>
                                                 </div>
-                                                <div class="h-2.5 overflow-hidden rounded-full bg-gray-100">
+                                                <div class="h-2.5 overflow-hidden rounded-full bg-gray-100 dark:bg-zinc-800">
                                                     <div
                                                         class="h-full rounded-full bg-red-600 transition-all"
                                                         :style="{ width: progressWidth(member.attendance_rate) }"
@@ -400,7 +400,7 @@ function removeMember() {
                                                 <template #trigger>
                                                     <button
                                                         type="button"
-                                                        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 dark:border-zinc-800 text-gray-500 dark:text-zinc-500 transition hover:bg-gray-50 dark:hover:bg-zinc-900 hover:text-gray-700 dark:hover:text-zinc-300"
+                                                        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 dark:border-zinc-800 text-gray-500 dark:text-zinc-400 transition hover:bg-gray-50 dark:hover:bg-zinc-900 hover:text-gray-700 dark:hover:text-zinc-300"
                                                     >
                                                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 6a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 6a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" />
@@ -453,7 +453,7 @@ function removeMember() {
                                                     </button>
                                                 </template>
                                             </Dropdown>
-                                            <span v-else class="text-xs text-gray-400 dark:text-zinc-600 italic">Admin</span>
+                                            <span v-else class="text-xs text-gray-400 dark:text-zinc-500 italic">Admin</span>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -469,11 +469,11 @@ function removeMember() {
                             >
                                 Anterior
                             </Link>
-                            <span v-else class="inline-flex items-center rounded-lg border border-gray-200 dark:border-zinc-800 bg-gray-100 dark:bg-zinc-900 px-4 py-2 text-sm font-medium text-gray-400 dark:text-zinc-600">
+                            <span v-else class="inline-flex items-center rounded-lg border border-gray-200 dark:border-zinc-800 bg-gray-100 dark:bg-zinc-900 px-4 py-2 text-sm font-medium text-gray-400 dark:text-zinc-500">
                                 Anterior
                             </span>
 
-                            <span class="text-sm text-gray-500 dark:text-zinc-500">
+                            <span class="text-sm text-gray-500 dark:text-zinc-400">
                                 Página {{ members.current_page }} de {{ members.last_page }}
                             </span>
 
@@ -484,7 +484,7 @@ function removeMember() {
                             >
                                 Siguiente
                             </Link>
-                            <span v-else class="inline-flex items-center rounded-lg border border-gray-200 dark:border-zinc-800 bg-gray-100 dark:bg-zinc-900 px-4 py-2 text-sm font-medium text-gray-400 dark:text-zinc-600">
+                            <span v-else class="inline-flex items-center rounded-lg border border-gray-200 dark:border-zinc-800 bg-gray-100 dark:bg-zinc-900 px-4 py-2 text-sm font-medium text-gray-400 dark:text-zinc-500">
                                 Siguiente
                             </span>
                         </div>
@@ -492,11 +492,11 @@ function removeMember() {
                     </div>
                 </div>
 
-                <div v-if="canManageClub && pendingRequestsCount > 0" class="overflow-hidden bg-white shadow-sm sm:rounded-lg">
+                <div v-if="canManageClub && pendingRequestsCount > 0" class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-zinc-900">
                     <div class="flex items-center justify-between p-6">
                         <div>
-                            <h3 class="text-base font-semibold text-gray-900">Solicitudes de union pendientes</h3>
-                            <p class="mt-0.5 text-sm text-gray-600">
+                            <h3 class="text-base font-semibold text-gray-900 dark:text-zinc-100">Solicitudes de union pendientes</h3>
+                            <p class="mt-0.5 text-sm text-gray-600 dark:text-zinc-300">
                                 Tienes <strong>{{ pendingRequestsCount }}</strong> solicitud(es) pendiente(s) de revision.
                             </p>
                         </div>
@@ -510,10 +510,10 @@ function removeMember() {
                     </div>
                 </div>
 
-                <div v-if="showClubOptions" class="overflow-hidden bg-white shadow-sm sm:rounded-lg">
-                    <div class="p-6 text-gray-900">
+                <div v-if="showClubOptions" class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-zinc-900">
+                    <div class="p-6 text-gray-900 dark:text-zinc-100">
                         <h3 class="mb-4 text-lg font-semibold">Bienvenido, Entrenador</h3>
-                        <p class="mb-6 text-gray-600">
+                        <p class="mb-6 text-gray-600 dark:text-zinc-300">
                             Para comenzar, necesitas crear un club deportivo o unirte a uno existente.
                         </p>
 
@@ -521,28 +521,28 @@ function removeMember() {
                             <button
                                 :class="[
                                     'rounded-lg border-2 p-4 transition',
-                                    activeTab === 'create' ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-gray-300',
+                                    activeTab === 'create' ? 'border-blue-500 bg-blue-50 dark:bg-blue-500/10' : 'border-gray-200 hover:border-gray-300 dark:border-zinc-800 dark:hover:border-zinc-700',
                                 ]"
                                 @click="activeTab = 'create'"
                             >
-                                <span class="block font-semibold text-gray-900">Crear Club</span>
-                                <span class="block text-sm text-gray-600">Registra tu propio club</span>
+                                <span class="block font-semibold text-gray-900 dark:text-zinc-100">Crear Club</span>
+                                <span class="block text-sm text-gray-600 dark:text-zinc-300">Registra tu propio club</span>
                             </button>
 
                             <button
                                 :class="[
                                     'rounded-lg border-2 p-4 transition',
-                                    activeTab === 'join' ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-gray-300',
+                                    activeTab === 'join' ? 'border-blue-500 bg-blue-50 dark:bg-blue-500/10' : 'border-gray-200 hover:border-gray-300 dark:border-zinc-800 dark:hover:border-zinc-700',
                                 ]"
                                 @click="activeTab = 'join'"
                             >
-                                <span class="block font-semibold text-gray-900">Unirme a un Club</span>
-                                <span class="block text-sm text-gray-600">Solicita acceso a un club</span>
+                                <span class="block font-semibold text-gray-900 dark:text-zinc-100">Unirme a un Club</span>
+                                <span class="block text-sm text-gray-600 dark:text-zinc-300">Solicita acceso a un club</span>
                             </button>
                         </div>
 
-                        <div v-if="activeTab === 'create'" class="rounded-lg bg-blue-50 p-4">
-                            <p class="mb-4 text-gray-700">
+                        <div v-if="activeTab === 'create'" class="rounded-lg bg-blue-50 p-4 dark:bg-blue-500/10">
+                            <p class="mb-4 text-gray-700 dark:text-zinc-200">
                                 Crea tu propio club deportivo y comienza a gestionar tus socorristas y entrenamientos.
                             </p>
                             <Link
@@ -554,15 +554,15 @@ function removeMember() {
                         </div>
 
                         <div v-if="activeTab === 'join'" class="space-y-4">
-                            <p class="text-gray-700">
+                            <p class="text-gray-700 dark:text-zinc-200">
                                 Selecciona un club para enviar una solicitud de union. El administrador recibira un correo para aceptarla o rechazarla.
                             </p>
 
                             <div>
-                                <label class="mb-2 block text-sm font-medium text-gray-700">Seleccionar Club</label>
+                                <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-zinc-200">Seleccionar Club</label>
                                 <select
                                     v-model="selectedClub"
-                                    class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                    class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 dark:border-zinc-700"
                                 >
                                     <option value="">-- Elige un club --</option>
                                     <option v-for="club in clubs" :key="club.id" :value="club.id">
@@ -572,15 +572,15 @@ function removeMember() {
                             </div>
 
                             <div>
-                                <label class="mb-2 block text-sm font-medium text-gray-700">Mensaje (opcional)</label>
+                                <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-zinc-200">Mensaje (opcional)</label>
                                 <textarea
                                     v-model="joinMessage"
-                                    class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                                    class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 dark:border-zinc-700"
                                     rows="3"
                                     maxlength="500"
                                     placeholder="Cuentale al admin del club por que quieres unirte..."
                                 />
-                                <p class="mt-1 text-xs text-gray-500">{{ joinMessage.length }}/500</p>
+                                <p class="mt-1 text-xs text-gray-500 dark:text-zinc-400">{{ joinMessage.length }}/500</p>
                             </div>
 
                             <button
@@ -592,7 +592,7 @@ function removeMember() {
                                 <span v-else>Enviar Solicitud</span>
                             </button>
 
-                            <div v-if="form.errors.club_id" class="text-sm text-red-600">{{ form.errors.club_id }}</div>
+                            <div v-if="form.errors.club_id" class="text-sm text-red-600 dark:text-red-400">{{ form.errors.club_id }}</div>
                         </div>
                     </div>
                 </div>
@@ -611,22 +611,22 @@ function removeMember() {
             >
                 <div v-if="memberToRemove" class="fixed inset-0 z-50 flex items-center justify-center p-4">
                     <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="cancelRemove" />
-                    <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
-                        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100">
-                            <svg class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl dark:bg-zinc-900">
+                        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100 dark:bg-red-500/15">
+                            <svg class="h-6 w-6 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
                             </svg>
                         </div>
-                        <h3 class="text-lg font-semibold text-gray-900">Confirmar expulsión</h3>
-                        <p class="mt-2 text-sm text-gray-600">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-zinc-100">Confirmar expulsión</h3>
+                        <p class="mt-2 text-sm text-gray-600 dark:text-zinc-300">
                             ¿Estás seguro de que deseas expulsar a
-                            <strong class="text-gray-900">{{ memberToRemove.name }}</strong>
+                            <strong class="text-gray-900 dark:text-zinc-100">{{ memberToRemove.name }}</strong>
                             del club? Esta acción romperá su vínculo con el equipo de forma inmediata.
                         </p>
                         <div class="mt-6 flex gap-3">
                             <button
                                 type="button"
-                                class="flex-1 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                                class="flex-1 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800/50"
                                 @click="cancelRemove"
                             >
                                 Cancelar
@@ -657,38 +657,38 @@ function removeMember() {
             >
                 <div v-if="memberToPromote" class="fixed inset-0 z-50 flex items-center justify-center p-4">
                     <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="cancelPromote" />
-                    <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+                    <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl dark:bg-zinc-900">
                         <div
                             class="mb-4 flex h-12 w-12 items-center justify-center rounded-full"
-                            :class="memberToPromoteTargetRole === 'entrenador' ? 'bg-blue-100' : 'bg-amber-100'"
+                            :class="memberToPromoteTargetRole === 'entrenador' ? 'bg-blue-100 dark:bg-blue-500/15' : 'bg-amber-100 dark:bg-amber-500/15'"
                         >
                             <svg
                                 class="h-6 w-6"
-                                :class="memberToPromoteTargetRole === 'entrenador' ? 'text-blue-600' : 'text-amber-600'"
+                                :class="memberToPromoteTargetRole === 'entrenador' ? 'text-blue-600 dark:text-blue-400' : 'text-amber-600 dark:text-amber-400'"
                                 fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
                             >
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M18 9.75V6.75A2.25 2.25 0 0 0 15.75 4.5h-7.5A2.25 2.25 0 0 0 6 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25h7.5A2.25 2.25 0 0 0 18 17.25v-3m-6-2.25h7.5m0 0-2.25-2.25M19.5 12l-2.25 2.25" />
                             </svg>
                         </div>
-                        <h3 class="text-lg font-semibold text-gray-900">
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-zinc-100">
                             {{ memberToPromoteTargetRole === 'entrenador' ? 'Confirmar promoción' : 'Confirmar degradación' }}
                         </h3>
-                        <p class="mt-2 text-sm text-gray-600">
+                        <p class="mt-2 text-sm text-gray-600 dark:text-zinc-300">
                             <template v-if="memberToPromoteTargetRole === 'entrenador'">
                                 ¿Quieres promover a
-                                <strong class="text-gray-900">{{ memberToPromote.name }}</strong>
+                                <strong class="text-gray-900 dark:text-zinc-100">{{ memberToPromote.name }}</strong>
                                 para que pase a ser Entrenador del club? Tendrá acceso inmediato a las herramientas de gestión disponibles para este rol.
                             </template>
                             <template v-else>
                                 ¿Quieres revocar el rol de Entrenador a
-                                <strong class="text-gray-900">{{ memberToPromote.name }}</strong>?
+                                <strong class="text-gray-900 dark:text-zinc-100">{{ memberToPromote.name }}</strong>?
                                 Perderá inmediatamente el acceso a la gestión del club y pasará a ser Socorrista.
                             </template>
                         </p>
                         <div class="mt-6 flex gap-3">
                             <button
                                 type="button"
-                                class="flex-1 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                                class="flex-1 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800/50"
                                 @click="cancelPromote"
                             >
                                 Cancelar

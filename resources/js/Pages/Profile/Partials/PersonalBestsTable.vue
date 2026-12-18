@@ -121,12 +121,12 @@ async function saveRow(row) {
                     Registra tu mejor marca en cada prueba oficial con formato cronómetro.
                 </p>
             </div>
-            <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-zinc-500">
+            <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-zinc-400">
                 Formato: MM:SS.mm
             </p>
         </div>
 
-        <div v-if="!hasRows" class="mt-4 rounded-xl border border-dashed border-neutral-300 p-4 text-sm text-neutral-500 dark:border-zinc-700 dark:text-zinc-500">
+        <div v-if="!hasRows" class="mt-4 rounded-xl border border-dashed border-neutral-300 p-4 text-sm text-neutral-500 dark:border-zinc-700 dark:text-zinc-400">
             No hay pruebas configuradas todavía.
         </div>
 
@@ -166,7 +166,7 @@ async function saveRow(row) {
                                 <p class="text-sm font-semibold text-neutral-900 dark:text-zinc-100">
                                     {{ row.personal_best?.time ?? 'Sin registrar' }}
                                 </p>
-                                <p v-if="row.personal_best?.recorded_at" class="mt-1 text-xs text-neutral-500 dark:text-zinc-500">
+                                <p v-if="row.personal_best?.recorded_at" class="mt-1 text-xs text-neutral-500 dark:text-zinc-400">
                                     Actualizado: {{ row.personal_best.recorded_at }}
                                 </p>
                             </div>
@@ -203,7 +203,7 @@ async function saveRow(row) {
                                     Editar
                                 </button>
                             </div>
-                            <span v-else class="block text-right text-xs font-medium text-neutral-400 dark:text-zinc-500">Solo lectura</span>
+                            <span v-else class="block text-right text-xs font-medium text-neutral-400 dark:text-zinc-400">Solo lectura</span>
                         </td>
                     </tr>
                 </tbody>
