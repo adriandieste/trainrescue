@@ -1,58 +1,166 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Train & Rescue
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación web de entrenamientos de salvamento y socorrismo, hecha con Laravel, Inertia y Vue.
 
-## About Laravel
+Esta guía explica cómo instalar y arrancar el proyecto en local con Docker (Laravel Sail). Los pasos están probados en Windows con WSL2, y en Linux o macOS son los mismos.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Requisitos
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Git**
+- **Docker Desktop** ([descargar](https://www.docker.com/products/docker-desktop/))
+- **Solo en Windows: WSL2** con una distribución Linux, por ejemplo Ubuntu. Se instala abriendo PowerShell como administrador y ejecutando:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+  ```powershell
+  wsl --install
+  ```
 
-## Learning Laravel
+  En Docker Desktop, activa *Settings > Resources > WSL Integration* para tu distribución.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+> Puede hacer falta reiniciar el ordenador después de instalar WSL2 y Docker Desktop.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+No hace falta tener PHP, Composer ni Node instalados en tu equipo: todo se ejecuta dentro de los contenedores.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+En Windows, ejecuta todos los comandos siguientes desde la terminal de WSL (Ubuntu), no desde PowerShell ni CMD.
 
-## Agentic Development
+## Instalación
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 1. Clonar el repositorio
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/adriandieste/trainrescue.git
+cd trainrescue
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Crear el archivo `.env`
 
-## Contributing
+```bash
+cp .env.example .env
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Abre `.env` y cambia estas variables para que apunten a los contenedores de Docker:
 
-## Code of Conduct
+```env
+DB_CONNECTION=mariadb
+DB_HOST=mariadb
+DB_PORT=3306
+DB_DATABASE=laravel
+DB_USERNAME=sail
+DB_PASSWORD=password
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+MAIL_MAILER=smtp
+MAIL_HOST=mailpit
+MAIL_PORT=1025
+```
 
-## Security Vulnerabilities
+Las líneas de base de datos vienen comentadas con `#` en `.env.example`: quita el `#` al editarlas.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 3. Instalar las dependencias de PHP (Composer)
 
-## License
+Como todavía no existe la carpeta `vendor`, se usa un contenedor temporal con Composer:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+docker run --rm \
+    -u "$(id -u):$(id -g)" \
+    -v "$(pwd):/var/www/html" \
+    -w /var/www/html \
+    laravelsail/php84-composer:latest \
+    composer install --ignore-platform-reqs
+```
+
+### 4. Arrancar los contenedores
+
+```bash
+./vendor/bin/sail up -d
+```
+
+La primera vez tarda varios minutos porque construye la imagen. Si prefieres, `docker compose up -d` hace lo mismo.
+
+Para no tener que escribir `./vendor/bin/sail` cada vez, puedes crear un alias:
+
+```bash
+alias sail='sh $([ -f sail ] && echo sail || echo vendor/bin/sail)'
+```
+
+### 5. Generar la clave de la aplicación
+
+```bash
+./vendor/bin/sail artisan key:generate
+```
+
+### 6. Crear las tablas de la base de datos
+
+```bash
+./vendor/bin/sail artisan migrate
+```
+
+### 7. Cargar los datos iniciales
+
+```bash
+./vendor/bin/sail artisan db:seed --class=PredefinedExerciseSeeder
+./vendor/bin/sail artisan db:seed --class=PerformanceTestSeeder
+```
+
+> No ejecutes `db:seed` sin `--class`: el seeder por defecto intenta crear usuarios en un club que no existe y falla.
+
+### 8. Instalar las dependencias de JavaScript y arrancar Vite
+
+```bash
+./vendor/bin/sail npm install
+./vendor/bin/sail npm run dev
+```
+
+Deja esta terminal abierta mientras trabajas: `npm run dev` recompila el front al guardar cambios.
+
+### 9. Abrir la aplicación
+
+- **Aplicación:** http://localhost
+- **Mailpit** (bandeja donde llegan los correos que envía la app en local): http://localhost:8025
+
+Al principio no hay ningún usuario: regístrate desde la propia aplicación para crear tu cuenta.
+
+## Inicio de sesión con Google (opcional)
+
+El login con Google solo funciona si añades tus credenciales de Google Cloud en `.env`:
+
+```env
+GOOGLE_CLIENT_ID=tu-client-id
+GOOGLE_CLIENT_SECRET=tu-client-secret
+GOOGLE_REDIRECT_URI="${APP_URL}/auth/google/callback"
+```
+
+En la consola de Google Cloud, añade `http://localhost/auth/google/callback` como URI de redirección autorizada.
+
+## Arrancar el proyecto otra vez
+
+Una vez instalado, para volver a trabajar con él basta con:
+
+```bash
+docker compose up -d
+docker compose exec -u sail laravel.test npm run dev
+```
+
+Para pararlo:
+
+```bash
+docker compose down
+```
+
+## Comandos útiles
+
+| Acción | Comando |
+| --- | --- |
+| Ejecutar los tests | `./vendor/bin/sail artisan test` |
+| Ver los logs de los contenedores | `./vendor/bin/sail logs -f` |
+| Abrir una terminal en el contenedor | `./vendor/bin/sail shell` |
+| Recrear la base de datos desde cero | `./vendor/bin/sail artisan migrate:fresh` |
+| Compilar el front para producción | `./vendor/bin/sail npm run build` |
+
+## Problemas frecuentes
+
+- **El puerto 80 o 3306 ya está en uso:** cierra el programa que lo usa (XAMPP, otro MySQL...) o cambia `APP_PORT` o `FORWARD_DB_PORT` en `.env`.
+- **`docker: command not found` en WSL:** comprueba que Docker Desktop está abierto y que la integración con WSL está activada para tu distribución.
+- **Errores de permisos en `storage` o `bootstrap/cache`:** ejecuta `./vendor/bin/sail root-shell` y dentro `chmod -R 777 storage bootstrap/cache`.
+
+## Licencia
+
+Construido sobre el framework [Laravel](https://laravel.com), con licencia [MIT](https://opensource.org/licenses/MIT).
