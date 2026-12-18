@@ -4,6 +4,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Zonas seguras del iPhone (notch y barra de inicio) cuando la web se abre como app instalada */
+@layer utilities {
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+  .pt-safe { padding-top: env(safe-area-inset-top); }
+  .pb-nav-safe { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+}
+
 :root{
   --brand-primary: theme('colors.primary.DEFAULT');
 }

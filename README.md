@@ -130,6 +130,32 @@ GOOGLE_REDIRECT_URI="${APP_URL}/auth/google/callback"
 
 En la consola de Google Cloud, añade `http://localhost/auth/google/callback` como URI de redirección autorizada.
 
+## Instalar la app en el móvil (PWA)
+
+Train & Rescue se puede instalar como app en el iPhone o en Android. Para eso el móvil tiene que abrir la web por **HTTPS**, así que en local se usa un túnel temporal de Cloudflare (gratis y sin cuenta).
+
+1. Compila los recursos (el túnel no sirve el servidor de desarrollo de Vite, y el service worker solo se activa con la versión compilada):
+
+   ```bash
+   sail npm run build
+   ```
+
+   Si tienes `npm run dev` en marcha, páralo antes: mientras exista `public/hot`, Laravel carga los recursos desde Vite.
+
+2. Arranca el túnel:
+
+   ```bash
+   docker compose --profile tunnel up cloudflared
+   ```
+
+   En la salida aparece una dirección del tipo `https://algo-aleatorio.trycloudflare.com`.
+
+3. En el iPhone, abre esa dirección en **Safari**, pulsa **Compartir > Añadir a pantalla de inicio** y confirma. En Android, Chrome ofrece **Instalar app**.
+
+La dirección del túnel cambia cada vez que lo arrancas y deja de funcionar al pararlo (`Ctrl+C`), así que la app instalada solo sirve mientras el túnel esté activo. Para usarla a diario hace falta publicar la web en un hosting con dominio y HTTPS.
+
+El inicio de sesión con Google no funciona a través del túnel, porque Google solo acepta las direcciones de retorno registradas. Usa email y contraseña para probar.
+
 ## Arrancar el proyecto otra vez
 
 Una vez instalado, para volver a trabajar con él basta con:

@@ -53,6 +53,16 @@ services:
             - '${FORWARD_MAILPIT_DASHBOARD_PORT:-8025}:8025'
         networks:
             - sail
+    # Túnel HTTPS temporal para probar la app en el móvil (solo arranca con --profile tunnel).
+    cloudflared:
+        image: 'cloudflare/cloudflared:latest'
+        profiles:
+            - tunnel
+        command: 'tunnel --no-autoupdate --url http://laravel.test:80'
+        networks:
+            - sail
+        depends_on:
+            - laravel.test
 networks:
     sail:
         driver: bridge

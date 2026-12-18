@@ -16,7 +16,7 @@ const calendarActive = computed(() => route().current('calendar.*') || route().c
 
 <template>
     <div class="min-h-screen bg-gray-100 dark:bg-black">
-        <nav class="sticky top-0 z-40 border-b border-gray-100 dark:border-zinc-800 bg-white/95 dark:bg-black/80 backdrop-blur-sm">
+        <nav class="sticky top-0 z-40 pt-safe border-b border-gray-100 dark:border-zinc-800 bg-white/95 dark:bg-black/80 backdrop-blur-sm">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="flex h-16 items-center justify-between md:h-20">
 
@@ -96,8 +96,8 @@ const calendarActive = computed(() => route().current('calendar.*') || route().c
             </div>
         </nav>
 
-        <div class="fixed bottom-0 left-0 z-50 h-[72px] w-full border-t border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 pb-safe md:hidden">
-            <div class="mx-auto flex h-full max-w-md items-center justify-between">
+        <div class="fixed bottom-0 left-0 z-50 w-full border-t border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 pb-safe md:hidden">
+            <div class="mx-auto flex h-[72px] max-w-md items-center justify-between">
                 <Link :href="route('dashboard')" class="flex flex-col items-center gap-1 px-3 transition active:scale-90">
                     <svg class="h-6 w-6" :class="route().current('dashboard') ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400 dark:text-zinc-500'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1h-5.5a.5.5 0 01-.5-.5V16a2 2 0 00-4 0v5.5a.5.5 0 01-.5.5H4a1 1 0 01-1-1V10.5z" /></svg>
                     <span class="text-[10px] font-bold uppercase" :class="route().current('dashboard') ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400 dark:text-zinc-500'">Inicio</span>
@@ -138,7 +138,7 @@ const calendarActive = computed(() => route().current('calendar.*') || route().c
             </div>
         </div>
 
-        <main class="pb-24 md:pb-12">
+        <main class="pb-nav-safe md:pb-12">
             <header class="bg-white dark:bg-zinc-950 dark:border-b dark:border-zinc-800 shadow-sm" v-if="$slots.header">
                 <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
                     <slot name="header" />
