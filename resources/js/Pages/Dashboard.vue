@@ -176,7 +176,7 @@ function removeMember() {
     <Head title="Dashboard Entrenador" />
 
     <GeneralLayout>
-        <div class="py-12">
+        <div class="md:py-4">
             <div class="mx-auto max-w-7xl space-y-6 sm:px-6 lg:px-8">
                 <div
                     v-if="flash.success"
@@ -193,7 +193,7 @@ function removeMember() {
                 </div>
 
                 <div v-if="currentClub" class="overflow-hidden bg-white dark:bg-zinc-950 dark:border dark:border-zinc-800 shadow-sm sm:rounded-lg">
-                    <div class="flex flex-col gap-6 p-6 md:flex-row md:items-start md:justify-between">
+                    <div class="flex flex-col gap-6 p-4 sm:p-6 md:flex-row md:items-start md:justify-between">
                         <div class="flex items-start gap-4">
                             <div v-if="currentClubLogoUrl" class="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
                                 <img :src="currentClubLogoUrl" :alt="currentClub.name" class="h-full w-full object-cover">
@@ -222,7 +222,7 @@ function removeMember() {
                 </div>
 
                 <div v-if="canManageClub && members" class="overflow-hidden bg-white dark:bg-zinc-950 dark:border dark:border-zinc-800 shadow-sm sm:rounded-lg">
-                    <div class="p-6">
+                    <div class="p-4 sm:p-6">
 
                         <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                             <div>
@@ -346,8 +346,8 @@ function removeMember() {
                         </div>
 
                         <div class="mt-6 overflow-x-auto">
-                            <table class="min-w-full divide-y divide-gray-200 dark:divide-zinc-800">
-                                <thead>
+                            <table class="block min-w-full divide-y divide-gray-200 dark:divide-zinc-800 md:table">
+                                <thead class="hidden md:table-header-group">
                                     <tr>
                                         <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Miembro</th>
                                         <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Email</th>
@@ -356,9 +356,9 @@ function removeMember() {
                                         <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Acciones</th>
                                     </tr>
                                 </thead>
-                                <tbody class="divide-y divide-gray-100 dark:divide-zinc-800 bg-white dark:bg-zinc-950">
-                                    <tr v-for="member in members.data" :key="member.id">
-                                        <td class="whitespace-nowrap px-4 py-4">
+                                <tbody class="block divide-y divide-gray-100 dark:divide-zinc-800 bg-white dark:bg-zinc-950 md:table-row-group">
+                                    <tr v-for="member in members.data" :key="member.id" class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 py-4 md:table-row md:py-0">
+                                        <td class="col-start-1 row-start-1 min-w-0 md:whitespace-nowrap md:px-4 md:py-4">
                                             <div class="flex items-center gap-3">
                                                 <div v-if="member.avatar_url" class="h-9 w-9 overflow-hidden rounded-full border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
                                                     <img :src="member.avatar_url" :alt="member.name" class="h-full w-full object-cover">
@@ -366,16 +366,19 @@ function removeMember() {
                                                 <div v-else class="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-900 text-xs font-semibold text-blue-700 dark:text-blue-400">
                                                     {{ initials(member.name) }}
                                                 </div>
-                                                <span class="font-medium text-gray-900 dark:text-white">
-                                                    {{ member.name }}
-                                                    <span v-if="member.id === user.id" class="ml-1 text-xs font-normal text-blue-500 dark:text-blue-400">(yo)</span>
-                                                </span>
+                                                <div class="min-w-0">
+                                                    <p class="truncate font-medium text-gray-900 dark:text-white">
+                                                        {{ member.name }}
+                                                        <span v-if="member.id === user.id" class="ml-1 text-xs font-normal text-blue-500 dark:text-blue-400">(yo)</span>
+                                                    </p>
+                                                    <p class="truncate text-xs text-gray-500 dark:text-zinc-400 md:hidden">{{ member.email }} · {{ member.role_label }}</p>
+                                                </div>
                                             </div>
                                         </td>
-                                        <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-600 dark:text-zinc-400">{{ member.email }}</td>
-                                        <td class="whitespace-nowrap px-4 py-4 text-sm text-gray-700 dark:text-zinc-300">{{ member.role_label }}</td>
-                                        <td class="px-4 py-4 text-sm text-gray-700 dark:text-zinc-200">
-                                            <div class="min-w-[170px] max-w-[220px]">
+                                        <td class="hidden whitespace-nowrap px-4 py-4 text-sm text-gray-600 dark:text-zinc-400 md:table-cell">{{ member.email }}</td>
+                                        <td class="hidden whitespace-nowrap px-4 py-4 text-sm text-gray-700 dark:text-zinc-300 md:table-cell">{{ member.role_label }}</td>
+                                        <td class="col-span-2 row-start-2 text-sm text-gray-700 dark:text-zinc-200 md:px-4 md:py-4">
+                                            <div class="md:min-w-[170px] md:max-w-[220px]">
                                                 <div class="mb-1 flex items-center justify-between gap-3 text-xs font-semibold">
                                                     <span class="text-gray-900 dark:text-zinc-100">{{ member.attendance_rate }}%</span>
                                                     <span class="text-gray-500 dark:text-zinc-400">
@@ -390,7 +393,7 @@ function removeMember() {
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="whitespace-nowrap px-4 py-4 text-sm">
+                                        <td class="col-start-2 row-start-1 whitespace-nowrap text-sm md:px-4 md:py-4">
                                             <Dropdown
                                                 v-if="member.id !== currentClub.admin_user_id"
                                                 align="right"
@@ -493,7 +496,7 @@ function removeMember() {
                 </div>
 
                 <div v-if="canManageClub && pendingRequestsCount > 0" class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-zinc-900">
-                    <div class="flex items-center justify-between p-6">
+                    <div class="flex items-center justify-between p-4 sm:p-6">
                         <div>
                             <h3 class="text-base font-semibold text-gray-900 dark:text-zinc-100">Solicitudes de union pendientes</h3>
                             <p class="mt-0.5 text-sm text-gray-600 dark:text-zinc-300">
@@ -511,7 +514,7 @@ function removeMember() {
                 </div>
 
                 <div v-if="showClubOptions" class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-zinc-900">
-                    <div class="p-6 text-gray-900 dark:text-zinc-100">
+                    <div class="p-4 sm:p-6 text-gray-900 dark:text-zinc-100">
                         <h3 class="mb-4 text-lg font-semibold">Bienvenido, Entrenador</h3>
                         <p class="mb-6 text-gray-600 dark:text-zinc-300">
                             Para comenzar, necesitas crear un club deportivo o unirte a uno existente.
@@ -547,7 +550,7 @@ function removeMember() {
                             </p>
                             <Link
                                 :href="route('clubs.create')"
-                                class="inline-block rounded-lg bg-blue-600 px-6 py-2 text-white transition hover:bg-blue-700"
+                                class="inline-block rounded-lg bg-blue-600 px-4 sm:px-6 py-2 text-white transition hover:bg-blue-700"
                             >
                                 Crear Club Ahora
                             </Link>
@@ -611,7 +614,7 @@ function removeMember() {
             >
                 <div v-if="memberToRemove" class="fixed inset-0 z-50 flex items-center justify-center p-4">
                     <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="cancelRemove" />
-                    <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl dark:bg-zinc-900">
+                    <div class="relative w-full max-w-md rounded-2xl bg-white p-4 sm:p-6 shadow-xl dark:bg-zinc-900">
                         <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100 dark:bg-red-500/15">
                             <svg class="h-6 w-6 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
@@ -657,7 +660,7 @@ function removeMember() {
             >
                 <div v-if="memberToPromote" class="fixed inset-0 z-50 flex items-center justify-center p-4">
                     <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="cancelPromote" />
-                    <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl dark:bg-zinc-900">
+                    <div class="relative w-full max-w-md rounded-2xl bg-white p-4 sm:p-6 shadow-xl dark:bg-zinc-900">
                         <div
                             class="mb-4 flex h-12 w-12 items-center justify-center rounded-full"
                             :class="memberToPromoteTargetRole === 'entrenador' ? 'bg-blue-100 dark:bg-blue-500/15' : 'bg-amber-100 dark:bg-amber-500/15'"

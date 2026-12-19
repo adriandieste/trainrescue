@@ -54,7 +54,7 @@ const closeModal = () => {
         <DangerButton @click="confirmUserDeletion">Eliminar cuenta</DangerButton>
 
         <Modal :show="confirmingUserDeletion" @close="closeModal">
-            <div class="p-6">
+            <div class="p-4 sm:p-6">
                 <h2
                     class="text-lg font-medium text-gray-900 dark:text-zinc-100"
                 >

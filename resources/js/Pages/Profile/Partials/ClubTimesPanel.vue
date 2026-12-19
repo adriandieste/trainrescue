@@ -147,7 +147,7 @@ watch(viewMode, (mode) => {
 
 <template>
     <div class="space-y-6">
-        <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+        <section class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
             <div class="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
                 <div>
                     <p class="text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-zinc-400">Vista</p>
@@ -204,10 +204,10 @@ watch(viewMode, (mode) => {
         </section>
 
         <section v-if="viewMode === 'ranking'" class="rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
-            <div class="border-b border-slate-200 p-6 dark:border-zinc-800">
+            <div class="border-b border-slate-200 p-4 sm:p-6 dark:border-zinc-800">
                 <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h2 class="text-3xl font-bold text-slate-900 dark:text-zinc-100">Ranking {{ selectedTest?.name ?? 'sin prueba seleccionada' }}</h2>
+                        <h2 class="text-xl font-bold text-slate-900 sm:text-3xl dark:text-zinc-100">Ranking {{ selectedTest?.name ?? 'sin prueba seleccionada' }}</h2>
                     </div>
                     <div class="rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700 dark:bg-zinc-900 dark:text-zinc-300">
                         {{ rankingRows.length }} marca(s) visibles
@@ -215,7 +215,7 @@ watch(viewMode, (mode) => {
                 </div>
             </div>
 
-            <div v-if="rankingRows.length === 0" class="p-6 text-sm text-slate-500 dark:text-zinc-400">
+            <div v-if="rankingRows.length === 0" class="p-4 sm:p-6 text-sm text-slate-500 dark:text-zinc-400">
                 No hay marcas que coincidan con los filtros actuales.
             </div>
 
@@ -271,7 +271,7 @@ watch(viewMode, (mode) => {
         </section>
 
         <section v-else class="rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
-            <div class="border-b border-slate-200 p-6 dark:border-zinc-800">
+            <div class="border-b border-slate-200 p-4 sm:p-6 dark:border-zinc-800">
                 <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <h2 class="text-xl font-bold text-slate-900 dark:text-zinc-100">Historial de {{ selectedAthlete?.name ?? 'socorrista' }}</h2>
@@ -283,11 +283,11 @@ watch(viewMode, (mode) => {
                 </div>
             </div>
 
-            <div v-if="!selectedAthlete" class="p-6 text-sm text-slate-500 dark:text-zinc-400">
+            <div v-if="!selectedAthlete" class="p-4 sm:p-6 text-sm text-slate-500 dark:text-zinc-400">
                 No hay socorristas disponibles con los filtros actuales.
             </div>
 
-            <div v-else-if="athleteRows.length === 0" class="p-6 text-sm text-slate-500 dark:text-zinc-400">
+            <div v-else-if="athleteRows.length === 0" class="p-4 sm:p-6 text-sm text-slate-500 dark:text-zinc-400">
                 No hay pruebas oficiales configuradas todavia.
             </div>
 

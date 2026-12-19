@@ -52,3 +52,23 @@ html,body{font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI
     border-color: transparent;
   }
 }
+
+/* Móvil: los campos de texto con menos de 16px hacen que Safari (iPhone)
+   haga zoom al tocarlos. En pantallas pequeñas se fuerzan a 16px. */
+@media (max-width: 767px) {
+  input:is([type='text'], [type='email'], [type='url'], [type='password'], [type='number'], [type='date'], [type='datetime-local'], [type='month'], [type='search'], [type='tel'], [type='time'], [type='week']),
+  input:not([type]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Deja sitio a la flecha del desplegable con el texto más grande */
+  select {
+    padding-right: 2.25rem !important;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Quita el resaltado gris al tocar enlaces y botones en móvil */
+html { -webkit-tap-highlight-color: transparent; }

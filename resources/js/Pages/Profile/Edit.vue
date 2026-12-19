@@ -66,10 +66,10 @@ const userInitials = computed(() =>
 
     <GeneralLayout>
         <div class="mx-auto flex w-full max-w-6xl flex-col gap-6">
-            <div class="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+            <div class="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
                 <div class="bg-white dark:bg-zinc-950">
                     <div class="flex flex-col items-center text-center">
-                        <div class="mb-4 flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-neutral-200 bg-indigo-100 text-2xl font-semibold text-indigo-600 dark:border-zinc-700 dark:bg-indigo-900/30 dark:text-indigo-400">
+                        <div class="mb-3 flex h-16 w-16 shrink-0 sm:mb-4 sm:h-20 sm:w-20 items-center justify-center overflow-hidden rounded-full border-4 border-neutral-200 bg-indigo-100 text-2xl font-semibold text-indigo-600 dark:border-zinc-700 dark:bg-indigo-900/30 dark:text-indigo-400">
                             <img
                                 v-if="avatarUrl"
                                 :src="avatarUrl"
@@ -78,32 +78,32 @@ const userInitials = computed(() =>
                             />
                             <span v-else>{{ userInitials }}</span>
                         </div>
-                        <h3 class="text-3xl font-bold text-neutral-900 dark:text-white">{{ userProfile.name }}</h3>
-                        <p class="mt-1 text-lg text-neutral-600 dark:text-zinc-400">{{ userProfile.email }}</p>
+                        <h3 class="text-2xl font-bold text-neutral-900 sm:text-3xl dark:text-white">{{ userProfile.name }}</h3>
+                        <p class="mt-1 break-all text-sm text-neutral-600 sm:text-lg dark:text-zinc-400">{{ userProfile.email }}</p>
                     </div>
 
-                    <div class="mt-6 flex flex-wrap justify-center gap-4">
-                        <div class="min-w-[140px] rounded-xl border border-neutral-200 bg-neutral-50 p-3 px-6 text-center shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+                    <div class="mt-5 flex flex-wrap justify-center gap-2 sm:mt-6 sm:gap-4">
+                        <div class="min-w-[130px] flex-1 rounded-xl sm:flex-none border border-neutral-200 bg-neutral-50 p-3 px-4 sm:px-6 text-center shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
                             <p class="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-zinc-400">Rol</p>
-                            <p class="mt-0.5 text-lg font-bold text-neutral-900 dark:text-white">
+                            <p class="mt-0.5 text-base font-bold sm:text-lg text-neutral-900 dark:text-white">
                                 {{ roleLabel }}
                             </p>
                         </div>
 
-                        <div class="min-w-[140px] rounded-xl border border-neutral-200 bg-neutral-50 p-3 px-6 text-center shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+                        <div class="min-w-[130px] flex-1 rounded-xl sm:flex-none border border-neutral-200 bg-neutral-50 p-3 px-4 sm:px-6 text-center shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
                             <p class="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-zinc-400">Club</p>
-                            <p class="mt-0.5 text-lg font-bold text-neutral-900 dark:text-white">
+                            <p class="mt-0.5 text-base font-bold sm:text-lg text-neutral-900 dark:text-white">
                                 {{ userProfile.club ?? 'Sin club' }}
                             </p>
                         </div>
 
                         <div
                             v-if="showAttendanceBadge"
-                            class="min-w-[180px] rounded-xl p-3 px-6 text-center shadow-sm"
+                            class="min-w-[180px] flex-1 rounded-xl sm:flex-none p-3 px-4 sm:px-6 text-center shadow-sm"
                             :class="attendanceBadgeClass"
                         >
                             <p class="text-xs font-medium uppercase tracking-wider opacity-80">Asistencia media</p>
-                            <p class="mt-0.5 text-lg font-bold">
+                            <p class="mt-0.5 text-base font-bold sm:text-lg">
                                 {{ attendanceRate }}%
                             </p>
                             <p class="mt-1 text-xs opacity-80">
@@ -153,7 +153,7 @@ const userInitials = computed(() =>
             </section>
 
             <section v-else class="space-y-6">
-                <div class="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+                <div class="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
                     <Link
                         :href="route('logout')"
                         method="post"
@@ -163,7 +163,7 @@ const userInitials = computed(() =>
                         Cerrar Sesión
                     </Link>
                 </div>
-                <div id="editar-perfil" class="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+                <div id="editar-perfil" class="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
                     <UpdateProfileInformationForm
                         :must-verify-email="mustVerifyEmail"
                         :status="status"
@@ -171,11 +171,11 @@ const userInitials = computed(() =>
                     />
                 </div>
 
-                <div id="seguridad" class="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+                <div id="seguridad" class="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
                     <UpdatePasswordForm class="max-w-xl" />
                 </div>
 
-                <div id="privacidad" class="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+                <div id="privacidad" class="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
                     <DeleteUserForm class="max-w-xl" />
                 </div>
             </section>

@@ -80,13 +80,23 @@ const calendarActive = computed(() => route().current('calendar.*') || route().c
                         </button>
                     </div>
 
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-2 md:gap-3">
+                        <!-- Tema claro/oscuro en móvil (en escritorio está junto al menú) -->
+                        <button
+                            type="button"
+                            @click="toggleTheme"
+                            class="rounded-full p-2.5 text-gray-500 transition hover:bg-gray-100 dark:text-zinc-400 dark:hover:bg-zinc-900 md:hidden"
+                            :aria-label="isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+                        >
+                            <svg v-if="!isDark" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+                            <svg v-else class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1m-16 0H1m15.364 1.636l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                        </button>
                         <ClubInvitationsBell />
                         <div class="hidden h-8 w-[1px] bg-gray-200 dark:bg-zinc-800 md:block"></div>
                         <div class="flex flex-col items-end gap-1">
                             <span class="hidden text-sm font-bold text-gray-700 dark:text-zinc-100 md:block">{{ $page.props.auth.user.name }}</span>
                             <!-- Link de cierre de sesión reemplazando "En línea" -->
-                            <Link :href="route('logout')" method="post" as="button" class="text-xs font-medium text-gray-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-500 uppercase transition inline-flex items-center gap-1">
+                            <Link :href="route('logout')" method="post" as="button" class="inline-flex items-center gap-1 py-2 text-xs font-medium uppercase text-gray-500 transition hover:text-red-600 dark:text-zinc-400 dark:hover:text-red-500 md:py-0">
                                 <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
                                 Salir
                             </Link>
@@ -96,16 +106,16 @@ const calendarActive = computed(() => route().current('calendar.*') || route().c
             </div>
         </nav>
 
-        <div class="fixed bottom-0 left-0 z-50 w-full border-t border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 pb-safe md:hidden">
-            <div class="mx-auto flex h-[72px] max-w-md items-center justify-between">
-                <Link :href="route('dashboard')" class="flex flex-col items-center gap-1 px-3 transition active:scale-90">
+        <div class="fixed bottom-0 left-0 z-50 w-full border-t border-gray-200 bg-white/95 px-2 pb-safe backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-950/95 md:hidden">
+            <div class="mx-auto flex h-16 max-w-md items-center justify-between">
+                <Link :href="route('dashboard')" class="flex flex-1 flex-col items-center gap-1 py-2 transition active:scale-90">
                     <svg class="h-6 w-6" :class="route().current('dashboard') ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400 dark:text-zinc-400'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1h-5.5a.5.5 0 01-.5-.5V16a2 2 0 00-4 0v5.5a.5.5 0 01-.5.5H4a1 1 0 01-1-1V10.5z" /></svg>
                     <span class="text-[10px] font-bold uppercase" :class="route().current('dashboard') ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400 dark:text-zinc-400'">Inicio</span>
                 </Link>
 
                 <Link
                     :href="calendarRoute"
-                    class="flex flex-col items-center gap-1 px-3 transition active:scale-90"
+                    class="flex flex-1 flex-col items-center gap-1 py-2 transition active:scale-90"
                     :class="calendarActive ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400 dark:text-zinc-400'"
                 >
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10m-12 9h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v11a2 2 0 002 2z" /></svg>
@@ -115,7 +125,7 @@ const calendarActive = computed(() => route().current('calendar.*') || route().c
                 <Link
                     v-if="isEntrenador"
                     :href="route('exercises.library')"
-                    class="flex flex-col items-center gap-1 px-3 transition active:scale-90"
+                    class="flex flex-1 flex-col items-center gap-1 py-2 transition active:scale-90"
                     :class="route().current('exercises.*') ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400 dark:text-zinc-400'"
                 >
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
@@ -124,14 +134,14 @@ const calendarActive = computed(() => route().current('calendar.*') || route().c
                 <Link
                     v-else
                     :href="route('entrenamientos.index')"
-                    class="flex flex-col items-center gap-1 px-3 transition active:scale-90"
+                    class="flex flex-1 flex-col items-center gap-1 py-2 transition active:scale-90"
                     :class="route().current('entrenamientos.*') ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400 dark:text-zinc-400'"
                 >
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
                     <span class="text-[10px] font-bold uppercase">Entrenos</span>
                 </Link>
 
-                <Link :href="route('profile.edit')" class="flex flex-col items-center gap-1 px-3 transition active:scale-90">
+                <Link :href="route('profile.edit')" class="flex flex-1 flex-col items-center gap-1 py-2 transition active:scale-90">
                     <svg class="h-6 w-6" :class="route().current('profile.*') ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400 dark:text-zinc-400'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
                     <span class="text-[10px] font-bold uppercase" :class="route().current('profile.*') ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400 dark:text-zinc-400'">Perfil</span>
                 </Link>
@@ -145,7 +155,7 @@ const calendarActive = computed(() => route().current('calendar.*') || route().c
                 </div>
             </header>
 
-            <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+            <div class="mx-auto max-w-7xl px-3 py-4 sm:px-6 sm:py-8 lg:px-8">
                 <slot />
             </div>
         </main>
