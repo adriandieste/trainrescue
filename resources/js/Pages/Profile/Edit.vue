@@ -38,14 +38,14 @@ const eligibleSessions = computed(() => Number(props.userProfile.attendance_elig
 const showAttendanceBadge = computed(() => !isEntrenador.value);
 const attendanceBadgeClass = computed(() => {
     if (attendanceRate.value >= 80) {
-        return 'border border-green-200 bg-green-50 text-green-700';
+        return 'border border-green-200 bg-green-50 text-green-700 dark:border-green-500/30 dark:bg-green-500/10 dark:text-green-300';
     }
 
     if (attendanceRate.value >= 50) {
-        return 'border border-yellow-200 bg-yellow-50 text-yellow-700';
+        return 'border border-yellow-200 bg-yellow-50 text-yellow-700 dark:border-yellow-500/30 dark:bg-yellow-500/10 dark:text-yellow-300';
     }
 
-    return 'border border-red-200 bg-red-50 text-red-700';
+    return 'border border-red-200 bg-red-50 text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300';
 });
 
 // Avatar reactivo: se actualiza cuando Inertia actualiza los shared props tras guardar [CA-4]
@@ -84,14 +84,14 @@ const userInitials = computed(() =>
 
                     <div class="mt-6 flex flex-wrap justify-center gap-4">
                         <div class="min-w-[140px] rounded-xl border border-neutral-200 bg-neutral-50 p-3 px-6 text-center shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                            <p class="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-zinc-500">Rol</p>
+                            <p class="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-zinc-400">Rol</p>
                             <p class="mt-0.5 text-lg font-bold text-neutral-900 dark:text-white">
                                 {{ roleLabel }}
                             </p>
                         </div>
 
                         <div class="min-w-[140px] rounded-xl border border-neutral-200 bg-neutral-50 p-3 px-6 text-center shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                            <p class="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-zinc-500">Club</p>
+                            <p class="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-zinc-400">Club</p>
                             <p class="mt-0.5 text-lg font-bold text-neutral-900 dark:text-white">
                                 {{ userProfile.club ?? 'Sin club' }}
                             </p>

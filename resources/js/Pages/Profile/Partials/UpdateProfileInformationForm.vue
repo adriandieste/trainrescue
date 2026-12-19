@@ -68,11 +68,11 @@ function enviarFormulario() {
 <template>
     <section>
         <header>
-            <h2 class="text-lg font-medium text-gray-900">
+            <h2 class="text-lg font-medium text-gray-900 dark:text-zinc-100">
                 Información del perfil
             </h2>
 
-            <p class="mt-1 text-sm text-gray-600">
+            <p class="mt-1 text-sm text-gray-600 dark:text-zinc-300">
                 Actualiza tu nombre, correo electrónico y foto de perfil.
             </p>
         </header>
@@ -83,7 +83,7 @@ function enviarFormulario() {
                 <InputLabel value="Foto de perfil" />
 
                 <div class="mt-2 flex items-center gap-4">
-                    <div class="h-20 w-20 shrink-0 overflow-hidden rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-semibold text-xl">
+                    <div class="h-20 w-20 shrink-0 overflow-hidden rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-semibold text-xl dark:bg-indigo-500/15 dark:text-indigo-400">
                         <img
                             v-if="avatarMostrado"
                             :src="avatarMostrado"
@@ -96,7 +96,7 @@ function enviarFormulario() {
                     <div class="flex flex-col gap-2">
                         <label
                             for="avatar"
-                            class="cursor-pointer rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 shadow-sm hover:bg-gray-50 transition"
+                            class="cursor-pointer rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 shadow-sm hover:bg-gray-50 transition dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800/50"
                         >
                             Seleccionar imagen
                         </label>
@@ -107,7 +107,7 @@ function enviarFormulario() {
                             accept="image/jpeg,image/png,image/webp"
                             @change="alCambiarAvatar"
                         />
-                        <p class="text-xs text-gray-500">JPG, PNG o WebP · máx. 2 MB</p>
+                        <p class="text-xs text-gray-500 dark:text-zinc-400">JPG, PNG o WebP · máx. 2 MB</p>
                     </div>
                 </div>
 
@@ -136,7 +136,7 @@ function enviarFormulario() {
                 <TextInput
                     id="email"
                     type="email"
-                    class="mt-1 block w-full bg-gray-300"
+                    class="mt-1 block w-full bg-gray-300 dark:bg-zinc-600"
                     v-model="form.email"
                     required
                     autocomplete="username"
@@ -147,11 +147,11 @@ function enviarFormulario() {
             </div>
 
             <div v-if="form.progress" class="w-full">
-                <div class="mb-1 flex justify-between text-xs text-gray-500">
+                <div class="mb-1 flex justify-between text-xs text-gray-500 dark:text-zinc-400">
                     <span>Subiendo...</span>
                     <span>{{ form.progress.percentage }}%</span>
                 </div>
-                <div class="h-2 w-full overflow-hidden rounded-full bg-gray-200">
+                <div class="h-2 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-zinc-700">
                     <div
                         class="h-full rounded-full bg-indigo-500 transition-all duration-300"
                         :style="{ width: form.progress.percentage + '%' }"
@@ -177,7 +177,7 @@ function enviarFormulario() {
                     leave-active-class="transition ease-in-out"
                     leave-to-class="opacity-0"
                 >
-                    <p v-if="form.recentlySuccessful" class="text-sm text-gray-600">
+                    <p v-if="form.recentlySuccessful" class="text-sm text-gray-600 dark:text-zinc-300">
                         ✓ Cambios guardados.
                     </p>
                 </Transition>

@@ -56,7 +56,7 @@ const submit = () => form.post(route('login'), { onFinish: () => form.reset('pas
             </button>
 
             <div class="pt-4 text-center">
-                <p class="text-slate-600 dark:text-zinc-400 text-sm">¿Aún no tienes cuenta? <Link :href="route('register')" class="text-red-500 font-bold hover:text-red-600">Regístrate gratis</Link></p>
+                <p class="text-slate-600 dark:text-zinc-400 text-sm">¿Aún no tienes cuenta? <Link :href="route('register')" class="text-red-500 font-bold hover:text-red-600 dark:text-red-400 dark:hover:text-red-400">Regístrate gratis</Link></p>
             </div>
         </form>
     </AuthLayout>

@@ -91,7 +91,7 @@ const todayWorkout = computed(() => props.entrenamientoHoy ?? null);
                                 </div>
                                 <div>
                                     <p class="text-sm font-semibold text-gray-900 dark:text-white">{{ invitation.club.name }}</p>
-                                    <p class="text-xs text-gray-500 dark:text-zinc-500">Invitado por {{ invitation.trainer.name }} · {{ invitation.created_at }}</p>
+                                    <p class="text-xs text-gray-500 dark:text-zinc-400">Invitado por {{ invitation.trainer.name }} · {{ invitation.created_at }}</p>
                                 </div>
                             </div>
                             <div class="flex gap-2 shrink-0">

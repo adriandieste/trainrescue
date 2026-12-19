@@ -108,7 +108,7 @@ function confirmLeave() {
                         <td class="px-6 py-4">
                             <span
                                 class="inline-block rounded-full px-3 py-1 text-sm font-medium"
-                                :class="clubmate.role === 'entrenador' ? 'bg-orange-100 text-orange-700' : 'bg-blue-100 text-blue-700'"
+                                :class="clubmate.role === 'entrenador' ? 'bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300' : 'bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300'"
                             >
                                 {{ clubmate.role_label }}
                             </span>
@@ -122,8 +122,8 @@ function confirmLeave() {
         <Teleport to="body">
             <div v-if="showLeaveModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm" @click.self="cancelLeave">
                 <div class="mx-4 w-full max-w-md rounded-2xl bg-white p-6 shadow-xl dark:border dark:border-zinc-800 dark:bg-zinc-950">
-                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100">
-                        <svg class="h-6 w-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100 dark:bg-red-500/15">
+                        <svg class="h-6 w-6 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H5a3 3 0 01-3-3V7a3 3 0 013-3h5a3 3 0 013 3v1" />
                         </svg>
                     </div>

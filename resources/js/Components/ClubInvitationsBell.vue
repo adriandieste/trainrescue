@@ -87,7 +87,7 @@ function markAllAsRead() {
                                 </span>
                                 <div>
                                     <p class="text-xs font-semibold text-gray-900 dark:text-zinc-100">{{ notif.workout_title }}</p>
-                                    <p class="mt-0.5 text-[11px] text-gray-500 dark:text-zinc-500">
+                                    <p class="mt-0.5 text-[11px] text-gray-500 dark:text-zinc-400">
                                         <span v-if="notif.workout_date_formatted"> {{ notif.workout_date_formatted }} · </span>
                                         {{ notif.created_at }}
                                     </p>
@@ -115,7 +115,7 @@ function markAllAsRead() {
                         >
                             <p class="text-sm font-semibold text-gray-900 dark:text-zinc-100">Invitación a {{ invitation.club.name }}</p>
                             <p class="mt-1 text-xs text-gray-600 dark:text-zinc-400">{{ invitation.trainer.name }} ({{ invitation.trainer.email }})</p>
-                            <p class="mt-1 text-xs text-gray-500 dark:text-zinc-500">{{ invitation.created_at }}</p>
+                            <p class="mt-1 text-xs text-gray-500 dark:text-zinc-400">{{ invitation.created_at }}</p>
 
                             <div class="mt-3 flex gap-2">
                                 <button
