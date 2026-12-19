@@ -14,6 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // Le dice a Laravel que confíe en Cloudflare para que use HTTPS de forma nativa
         $middleware->trustProxies(at: '*');
 
+        // El proveedor de Apple ya cifra esta cookie con APP_KEY.
+        $middleware->encryptCookies(except: ['socialite_apple_nonce']);
+
         $middleware->web(append: [
             \App\Http\Middleware\HandleInertiaRequests::class,
             \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,

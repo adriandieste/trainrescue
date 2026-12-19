@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\AppleAuthController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\EmailVerificationNotificationController;
@@ -28,6 +29,14 @@ Route::middleware('guest')->group(function () {
 
     Route::get('auth/google/callback', [GoogleAuthController::class, 'handleGoogleCallback'])
         ->name('auth.google.callback');
+
+    Route::get('auth/apple/redirect', [AppleAuthController::class, 'redirectToApple'])
+        ->name('auth.apple.redirect');
+
+    // Apple vuelve con un POST (response_mode=form_post), sin token CSRF.
+    Route::post('auth/apple/callback', [AppleAuthController::class, 'handleAppleCallback'])
+        ->withoutMiddleware(\Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class)
+        ->name('auth.apple.callback');
 
     Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
         ->name('password.request');
