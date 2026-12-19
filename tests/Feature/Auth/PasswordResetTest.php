@@ -34,6 +34,25 @@ class PasswordResetTest extends TestCase
         Notification::assertSentTo($user, ResetPassword::class);
     }
 
+    public function test_reset_password_email_uses_custom_template(): void
+    {
+        Notification::fake();
+
+        $user = User::factory()->create();
+
+        $this->post('/forgot-password', ['email' => $user->email]);
+
+        Notification::assertSentTo($user, ResetPassword::class, function (ResetPassword $notification) use ($user) {
+            $mail = $notification->toMail($user);
+
+            $this->assertSame('emails.reset-password', $mail->view);
+            $this->assertSame('Restablece tu contraseña - Train & Rescue', $mail->subject);
+            $this->assertStringContainsString($notification->token, $mail->viewData['actionUrl']);
+
+            return true;
+        });
+    }
+
     public function test_reset_password_link_request_for_unknown_email_returns_generic_message(): void
     {
         Notification::fake();
