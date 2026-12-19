@@ -12,6 +12,13 @@ class AppleAuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_apple_driver_is_registered(): void
+    {
+        config(['services.apple.client_id' => 'com.example.web', 'services.apple.redirect' => 'https://example.com/auth/apple/callback']);
+
+        $this->assertInstanceOf(\SocialiteProviders\Apple\Provider::class, Socialite::driver('apple'));
+    }
+
     public function test_apple_redirect_endpoint_redirects_user_to_provider(): void
     {
         Socialite::shouldReceive('driver')->once()->with('apple')->andReturnSelf();
