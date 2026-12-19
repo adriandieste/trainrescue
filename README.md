@@ -145,7 +145,7 @@ Train & Rescue se puede instalar como app en el iPhone o en Android. Para eso el
 2. Arranca el túnel:
 
    ```bash
-   docker compose --profile tunnel up cloudflared
+   docker compose --profile tunnel up --no-deps cloudflared
    ```
 
    En la salida aparece una dirección del tipo `https://algo-aleatorio.trycloudflare.com`.
