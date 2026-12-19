@@ -134,27 +134,49 @@ En la consola de Google Cloud, añade `http://localhost/auth/google/callback` co
 
 Train & Rescue se puede instalar como app en el iPhone o en Android. Para eso el móvil tiene que abrir la web por **HTTPS**, así que en local se usa un túnel temporal de Cloudflare (gratis y sin cuenta).
 
-1. Compila los recursos (el túnel no sirve el servidor de desarrollo de Vite, y el service worker solo se activa con la versión compilada):
+Hay dos modos, y no se pueden tener a la vez:
 
-   ```bash
-   sail npm run build
-   ```
+- **Modo desarrollo:** Vite en marcha y la web en `http://localhost` con recarga en caliente.
+- **Modo PWA:** recursos compilados y túnel encendido para abrir la web desde el móvil. Si Vite está en marcha, la web sale en blanco en el móvil, porque intenta cargar los recursos desde el puerto 5173 de tu PC.
 
-   Si tienes `npm run dev` en marcha, páralo antes: mientras exista `public/hot`, Laravel carga los recursos desde Vite.
+Los comandos siguientes son para **PowerShell** y se ejecutan desde la carpeta del proyecto (por ejemplo `cd C:\Users\<usuario>\Documents\Proyectos\trainrescue`), con Docker Desktop en marcha y los contenedores arriba.
 
-2. Arranca el túnel:
+### Pasar a modo PWA
 
-   ```bash
-   docker compose --profile tunnel up --no-deps cloudflared
-   ```
+```powershell
+docker compose exec laravel.test pkill -f vite
+if (Test-Path public\hot) { Remove-Item public\hot }
+docker compose exec -u sail laravel.test npm run build
+docker compose --profile tunnel up -d --no-deps cloudflared
+docker compose logs cloudflared | Select-String "\|\s+https://"
+```
 
-   En la salida aparece una dirección del tipo `https://algo-aleatorio.trycloudflare.com`.
+Qué hace cada línea:
 
-3. En el iPhone, abre esa dirección en **Safari**, pulsa **Compartir > Añadir a pantalla de inicio** y confirma. En Android, Chrome ofrece **Instalar app**.
+1. Para Vite dentro del contenedor.
+2. Borra `public\hot` si queda alguno. Mientras exista, Laravel carga los recursos desde Vite.
+3. Compila los recursos. El service worker solo se activa con la versión compilada.
+4. Arranca el túnel en segundo plano. `--no-deps` evita que se reinicie el contenedor de la app.
+5. Muestra la dirección del túnel, del tipo `https://algo-aleatorio.trycloudflare.com`. Si el túnel ya estaba encendido, la dirección no cambia.
 
-La dirección del túnel cambia cada vez que lo arrancas y deja de funcionar al pararlo (`Ctrl+C`), así que la app instalada solo sirve mientras el túnel esté activo. Para usarla a diario hace falta publicar la web en un hosting con dominio y HTTPS.
+Después, en el iPhone abre esa dirección en **Safari**, inicia sesión, pulsa **Compartir > Añadir a pantalla de inicio** y confirma. En Android, Chrome ofrece **Instalar app**.
 
-El inicio de sesión con Google no funciona a través del túnel, porque Google solo acepta las direcciones de retorno registradas. Usa email y contraseña para probar.
+En modo PWA, `http://localhost` también usa los recursos compilados: si cambias código, vuelve a ejecutar el `npm run build` para verlo.
+
+### Volver a modo desarrollo
+
+```powershell
+docker compose stop cloudflared
+docker compose exec -d -u sail laravel.test sh -c "npm run dev > /tmp/vite.log 2>&1"
+```
+
+Para el túnel y deja Vite en marcha en segundo plano. Si el navegador del PC muestra una versión antigua, abre DevTools > Application > Service Workers, pulsa **Unregister** y recarga con `Ctrl+Shift+R`.
+
+### A tener en cuenta
+
+- Mientras el túnel está encendido, cualquiera que tenga el enlace puede abrir la web.
+- La dirección del túnel cambia cada vez que se reinicia, y entonces hay que volver a añadir el icono en el móvil. Para usar la app a diario hace falta publicar la web en un hosting con dominio y HTTPS.
+- El inicio de sesión con Google no funciona a través del túnel, porque Google solo acepta las direcciones de retorno registradas. Usa email y contraseña para probar.
 
 ## Arrancar el proyecto otra vez
 
