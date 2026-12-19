@@ -41,3 +41,13 @@ createInertiaApp({
         color: '#4B5563',
     },
 });
+
+// Registro del service worker para que la web se pueda instalar como app (PWA).
+// Solo en producción: en desarrollo interferiría con el servidor de Vite.
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch((error) => {
+            console.error('No se pudo registrar el service worker:', error);
+        });
+    });
+}
