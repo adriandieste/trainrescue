@@ -45,14 +45,14 @@ const hasRealtimeErrors = computed(() => Object.keys(realtimeErrors.value).lengt
 
 <template>
     <div v-show="isOpen" class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-zinc-900">
-        <div class="border-b border-gray-200 p-6 dark:border-zinc-800">
+        <div class="border-b border-gray-200 p-4 sm:p-6 dark:border-zinc-800">
             <div>
                 <h2 class="text-lg font-semibold text-gray-900 dark:text-zinc-100">Crear ejercicio personalizado</h2>
                 <p class="mt-1 text-sm text-gray-600 dark:text-zinc-300">Amplia tu biblioteca privada con ejercicios adaptados a tu metodología.</p>
             </div>
         </div>
 
-        <form class="grid gap-4 p-6 md:grid-cols-2" @submit.prevent="emit('submit')">
+        <form class="grid gap-4 p-4 sm:p-6 md:grid-cols-2" @submit.prevent="emit('submit')">
             <div>
                 <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-zinc-200">Nombre *</label>
                 <input

@@ -34,7 +34,7 @@ function enviarFormulario() {
             </h2>
         </template>
 
-        <div class="py-12">
+        <div class="md:py-4">
             <div class="mx-auto max-w-2xl sm:px-6 lg:px-8">
                 <FormularioClub
                     :form="form"

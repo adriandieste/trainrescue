@@ -56,7 +56,7 @@ function rechazarSolicitud(id) {
             </div>
         </template>
 
-        <div class="py-12">
+        <div class="md:py-4">
             <div class="mx-auto max-w-4xl space-y-4 sm:px-6 lg:px-8">
                 <div
                     v-if="flash.success"
@@ -84,7 +84,7 @@ function rechazarSolicitud(id) {
                     :key="request.id"
                     class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-zinc-900"
                 >
-                    <div class="p-6">
+                    <div class="p-4 sm:p-6">
                         <div class="flex items-start justify-between gap-4">
                             <div class="flex items-start gap-4">
                                 <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-blue-100 dark:bg-blue-500/15">

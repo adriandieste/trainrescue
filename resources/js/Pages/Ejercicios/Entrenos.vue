@@ -900,7 +900,7 @@ function formatTargetScope(scope) {
             </div>
 
             <div class="rounded-lg border border-slate-200 bg-white p-2 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
-                <div class="grid gap-2 sm:grid-cols-3">
+                <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
                     <button
                         type="button"
                         class="rounded-lg px-4 py-2 text-sm font-semibold transition"
@@ -929,7 +929,7 @@ function formatTargetScope(scope) {
             </div>
 
             <div v-show="activeTab === 'entrenos' && showCreateTrainingForm" ref="trainingBuilderSectionRef" class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:border dark:border-zinc-800 dark:bg-zinc-950">
-                <div class="border-b border-gray-200 p-6 dark:border-zinc-800">
+                <div class="border-b border-gray-200 p-4 sm:p-6 dark:border-zinc-800">
                     <div class="flex items-start justify-between gap-4">
                         <div>
                             <h2 class="text-lg font-semibold text-gray-900 dark:text-zinc-100">
@@ -950,7 +950,7 @@ function formatTargetScope(scope) {
                     </div>
                 </div>
 
-                <form class="space-y-4 p-6" @submit.prevent="submitTraining">
+                <form class="space-y-4 p-4 sm:p-6" @submit.prevent="submitTraining">
                     <div class="grid gap-4 md:grid-cols-3">
                         <div class="md:col-span-2">
                             <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-zinc-300">Titulo del entrenamiento *</label>
@@ -1231,7 +1231,7 @@ function formatTargetScope(scope) {
             </div>
 
             <div v-show="activeTab === 'entrenos'" class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:border dark:border-zinc-800 dark:bg-zinc-950">
-                <div class="border-b border-gray-200 p-6 dark:border-zinc-800">
+                <div class="border-b border-gray-200 p-4 sm:p-6 dark:border-zinc-800">
                     <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                         <div>
                             <h2 class="text-lg font-semibold text-gray-900 dark:text-zinc-100">Entrenos guardados</h2>
@@ -1270,23 +1270,23 @@ function formatTargetScope(scope) {
                     </div>
                 </div>
 
-                <div class="p-6">
-                    <div v-if="filteredEntrenamientos.length === 0" class="rounded-lg border border-dashed border-gray-300 bg-gray-50 p-6 text-sm text-gray-600 dark:border-zinc-700 dark:bg-zinc-900/40 dark:text-zinc-400">
+                <div class="p-4 sm:p-6">
+                    <div v-if="filteredEntrenamientos.length === 0" class="rounded-lg border border-dashed border-gray-300 bg-gray-50 p-4 sm:p-6 text-sm text-gray-600 dark:border-zinc-700 dark:bg-zinc-900/40 dark:text-zinc-400">
                         No hay entrenos que coincidan con los filtros actuales.
                     </div>
 
-                    <div v-else class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                    <div v-else class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
                         <article
                             v-for="entrenamiento in filteredEntrenamientos"
                             :key="`training-tab-${entrenamiento.id}`"
-                            class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-zinc-700 dark:bg-zinc-900"
+                            class="min-w-0 rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-zinc-700 dark:bg-zinc-900"
                         >
                             <div class="flex items-start justify-between gap-3">
                                 <div class="min-w-0">
-                                    <h3 class="truncate text-sm font-semibold text-gray-900 dark:text-zinc-100">{{ entrenamiento.title }}</h3>
+                                    <h3 class="line-clamp-2 text-sm font-semibold text-gray-900 dark:text-zinc-100">{{ entrenamiento.title }}</h3>
                                     <p class="mt-1 text-xs text-gray-500 dark:text-zinc-400">{{ entrenamiento.workout_date || 'Sin fecha' }} · {{ formatTargetScope(entrenamiento.target_scope) }}</p>
                                 </div>
-                                <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-700 dark:bg-zinc-800 dark:text-zinc-300">
+                                <span class="shrink-0 whitespace-nowrap rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-700 dark:bg-zinc-800 dark:text-zinc-300">
                                     {{ entrenamiento.exercises?.length ?? 0 }} ej.
                                 </span>
                             </div>
@@ -1294,14 +1294,14 @@ function formatTargetScope(scope) {
                                 <button
                                     v-if="entrenamiento.can_edit"
                                     type="button"
-                                    class="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                                    class="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
                                     @click="openTrainingEditor(entrenamiento)"
                                 >
                                     Editar
                                 </button>
                                 <button
                                     type="button"
-                                    class="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:bg-emerald-500/15"
+                                    class="rounded-md border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300 dark:hover:bg-emerald-500/15"
                                     @click="duplicateTraining(entrenamiento)"
                                 >
                                     Duplicar
@@ -1325,7 +1325,7 @@ function formatTargetScope(scope) {
 
             <!-- Seccion ejercicios guardados -->
             <div v-show="activeTab === 'ejercicios'" class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:border dark:border-zinc-800 dark:bg-zinc-950">
-                <div class="border-b border-gray-200 p-6 dark:border-zinc-800">
+                <div class="border-b border-gray-200 p-4 sm:p-6 dark:border-zinc-800">
                     <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                         <div>
                             <h2 class="text-lg font-semibold text-gray-900 dark:text-zinc-100">Biblioteca de ejercicios</h2>
@@ -1398,8 +1398,8 @@ function formatTargetScope(scope) {
                 </div>
 
                 <!-- Grid de ejercicios -->
-                <div class="p-6">
-                    <div v-if="filteredExercises.length === 0" class="rounded-lg border border-dashed border-gray-300 bg-gray-50 p-6 text-sm text-gray-600 dark:border-zinc-700 dark:bg-zinc-900/40 dark:text-zinc-400">
+                <div class="p-4 sm:p-6">
+                    <div v-if="filteredExercises.length === 0" class="rounded-lg border border-dashed border-gray-300 bg-gray-50 p-4 sm:p-6 text-sm text-gray-600 dark:border-zinc-700 dark:bg-zinc-900/40 dark:text-zinc-400">
                         No hay ejercicios que coincidan con los filtros actuales.
                     </div>
 
@@ -1441,7 +1441,7 @@ function formatTargetScope(scope) {
                     leave-to-class="translate-x-full"
                 >
                     <div class="fixed right-0 top-0 z-50 h-screen max-h-screen w-full overflow-y-auto bg-white shadow-xl sm:max-w-2xl md:max-w-3xl lg:hidden dark:bg-zinc-950">
-                        <div class="sticky top-0 z-40 flex items-center justify-between border-b border-gray-200 bg-white px-6 py-4 lg:hidden dark:border-zinc-800 dark:bg-zinc-950">
+                        <div class="sticky top-0 z-40 flex items-center justify-between border-b border-gray-200 bg-white px-4 sm:px-6 py-4 lg:hidden dark:border-zinc-800 dark:bg-zinc-950">
                             <h2 class="text-lg font-semibold text-gray-900 dark:text-zinc-100">{{ selectedExercise.name }}</h2>
                             <button
                                 type="button"
@@ -1454,7 +1454,7 @@ function formatTargetScope(scope) {
                             </button>
                         </div>
 
-                        <div class="p-6">
+                        <div class="p-4 sm:p-6">
                             <ExerciseDetailPanel
                                 :exercise="selectedExercise"
                                 :showEditForm="showEditForm"
@@ -1477,10 +1477,10 @@ function formatTargetScope(scope) {
                 v-if="selectedExercise && activeTab === 'ejercicios'"
                 class="hidden overflow-hidden bg-white shadow-sm sm:rounded-lg lg:block dark:border dark:border-zinc-800 dark:bg-zinc-950"
             >
-                <div class="border-b border-gray-200 px-6 py-4 dark:border-zinc-800">
+                <div class="border-b border-gray-200 px-4 sm:px-6 py-4 dark:border-zinc-800">
                     <h2 class="text-lg font-semibold text-gray-900 dark:text-zinc-100">Detalle del ejercicio</h2>
                 </div>
-                <div class="p-6">
+                <div class="p-4 sm:p-6">
                     <ExerciseDetailPanel
                         :exercise="selectedExercise"
                         :showEditForm="showEditForm"
@@ -1497,7 +1497,7 @@ function formatTargetScope(scope) {
             </div>
 
             <div v-show="activeTab === 'plantillas'" class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:border dark:border-zinc-800 dark:bg-zinc-950">
-                <div class="border-b border-gray-200 p-6 dark:border-zinc-800">
+                <div class="border-b border-gray-200 p-4 sm:p-6 dark:border-zinc-800">
                     <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                         <div>
                             <h2 class="text-lg font-semibold text-gray-900 dark:text-zinc-100">Plantillas</h2>
@@ -1537,7 +1537,7 @@ function formatTargetScope(scope) {
                     </div>
                 </div>
 
-                <div class="grid gap-6 p-6 lg:grid-cols-2">
+                <div class="grid gap-6 p-4 sm:p-6 lg:grid-cols-2">
                     <section>
                          <h3 class="mb-3 text-sm font-semibold uppercase tracking-wide text-indigo-700 dark:text-indigo-300">Mis Plantillas</h3>
                          <div v-if="filteredPlantillasPropias.length === 0" class="rounded-lg border border-dashed border-indigo-200 bg-indigo-50 p-4 text-sm text-indigo-800 dark:border-indigo-900/30 dark:bg-indigo-900/20 dark:text-indigo-300">
@@ -1631,7 +1631,7 @@ function formatTargetScope(scope) {
             >
                 <div v-if="exerciseToDelete" class="fixed inset-0 z-50 flex items-center justify-center p-4">
                     <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="cancelDeleteExercise" />
-                    <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl dark:border dark:border-zinc-800 dark:bg-zinc-950">
+                    <div class="relative w-full max-w-md rounded-2xl bg-white p-4 sm:p-6 shadow-xl dark:border dark:border-zinc-800 dark:bg-zinc-950">
                         <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100 dark:bg-red-500/15">
                             <svg class="h-6 w-6 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
@@ -1678,7 +1678,7 @@ function formatTargetScope(scope) {
             >
                 <div v-if="pendingRemoveIndex !== null" class="fixed inset-0 z-50 flex items-center justify-center p-4">
                     <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="cancelRemoveExercise" />
-                    <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl dark:border dark:border-zinc-800 dark:bg-zinc-950">
+                    <div class="relative w-full max-w-md rounded-2xl bg-white p-4 sm:p-6 shadow-xl dark:border dark:border-zinc-800 dark:bg-zinc-950">
                         <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-500/15">
                             <svg class="h-6 w-6 text-amber-600 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
@@ -1723,7 +1723,7 @@ function formatTargetScope(scope) {
             >
                 <div v-if="showCreateGroupModal" class="fixed inset-0 z-50 flex items-center justify-center p-4">
                     <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" @click="closeCreateGroupModal" />
-                    <div class="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-xl dark:border dark:border-zinc-800 dark:bg-zinc-950">
+                    <div class="relative w-full max-w-md rounded-2xl bg-white p-4 sm:p-6 shadow-xl dark:border dark:border-zinc-800 dark:bg-zinc-950">
                         <h3 class="text-lg font-semibold text-gray-900 dark:text-zinc-100">Guardar selección como grupo</h3>
                         <p class="mt-2 text-sm text-gray-600 dark:text-zinc-400">
                             Dale un nombre a este grupo para poder reutilizarlo en futuros entrenamientos.

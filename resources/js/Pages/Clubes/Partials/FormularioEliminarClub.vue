@@ -44,7 +44,7 @@ const cerrarModal = () => {
     <section>
         <DangerButton @click="abrirModal">Eliminar club</DangerButton>
         <Modal :show="confirmandoEliminacion" max-width="lg" @close="cerrarModal">
-            <div class="p-6">
+            <div class="p-4 sm:p-6">
                 <div class="flex items-center gap-3 mb-4">
                     <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-red-100 dark:bg-red-500/15">
                         <svg class="h-6 w-6 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">

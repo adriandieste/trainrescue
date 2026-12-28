@@ -52,7 +52,7 @@ const pastWorkouts = computed(() => {
 <template>
     <Head title="Entrenamientos" />
     <GeneralLayout>
-        <div class="py-12">
+        <div class="md:py-4">
             <div class="mx-auto max-w-7xl space-y-6 sm:px-6 lg:px-8">
                 <!-- Flash messages -->
                 <div
@@ -70,12 +70,12 @@ const pastWorkouts = computed(() => {
 
                 <!-- Próximos entrenamientos -->
                 <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:border dark:border-zinc-800 dark:bg-zinc-950">
-                    <div class="border-b border-gray-200 p-6 dark:border-zinc-800">
+                    <div class="border-b border-gray-200 p-4 sm:p-6 dark:border-zinc-800">
                         <h2 class="text-lg font-semibold text-gray-900 dark:text-zinc-100">Próximos entrenamientos</h2>
                         <p class="mt-1 text-sm text-gray-600 dark:text-zinc-400">Sesiones programadas por tu entrenador. Expande cada sesión para ver el detalle de todos los ejercicios, series, metros y descansos.</p>
                     </div>
 
-                    <div v-if="upcomingWorkouts.length === 0" class="p-6 text-center text-sm text-gray-500 dark:text-zinc-400">
+                    <div v-if="upcomingWorkouts.length === 0" class="p-4 sm:p-6 text-center text-sm text-gray-500 dark:text-zinc-400">
                         <p>No hay entrenamientos programados próximamente.</p>
                     </div>
 
@@ -89,14 +89,14 @@ const pastWorkouts = computed(() => {
                             <div
                                 role="button"
                                 tabindex="0"
-                                class="flex cursor-pointer items-center justify-between gap-4 p-5 hover:bg-gray-50 transition dark:hover:bg-zinc-900/50"
+                                class="flex cursor-pointer items-center justify-between gap-3 p-4 hover:bg-gray-50 sm:gap-4 sm:p-5 transition dark:hover:bg-zinc-900/50"
                                 @click="expandedWorkoutId = expandedWorkoutId === workout.id ? null : workout.id"
                                 @keydown.enter="expandedWorkoutId = expandedWorkoutId === workout.id ? null : workout.id"
                                 @keydown.space="expandedWorkoutId = expandedWorkoutId === workout.id ? null : workout.id"
                             >
-                                <div class="flex-1">
+                                <div class="min-w-0 flex-1">
                                     <h3 class="text-sm font-semibold text-gray-900 dark:text-zinc-100">{{ workout.title }}</h3>
-                                    <div class="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+                                    <div class="mt-2 flex flex-wrap items-center gap-2 sm:gap-3">
                                         <p class="text-xs font-medium text-blue-600 dark:text-blue-400">
                                             📅 {{ formatDate(workout.workout_date) }}
                                         </p>
@@ -107,6 +107,14 @@ const pastWorkouts = computed(() => {
                                             {{ workout.exercises.length }} {{ workout.exercises.length === 1 ? 'ejercicio' : 'ejercicios' }}
                                         </span>
                                     </div>
+                                    <button
+                                        v-if="workout.completion_status !== 'completed' && workout.workout_date <= new Date().toISOString().split('T')[0]"
+                                        type="button"
+                                        class="mt-3 w-full rounded-lg bg-emerald-600 px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700 sm:hidden"
+                                        @click.stop="markWorkoutCompleted(workout.id)"
+                                    >
+                                        Marcar realizado
+                                    </button>
                                 </div>
 
                                 <!-- Indicador de expansión -->
@@ -114,7 +122,7 @@ const pastWorkouts = computed(() => {
                                     <button
                                         v-if="workout.completion_status !== 'completed' && workout.workout_date <= new Date().toISOString().split('T')[0]"
                                         type="button"
-                                        class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700"
+                                        class="hidden rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700 sm:inline-flex"
                                         @click.stop="markWorkoutCompleted(workout.id)"
                                     >
                                         Marcar realizado
@@ -140,7 +148,7 @@ const pastWorkouts = computed(() => {
                                 leave-from-class="opacity-100 translate-y-0"
                                 leave-to-class="opacity-0 -translate-y-2"
                             >
-                                <div v-if="expandedWorkoutId === workout.id" class="border-t border-gray-100 bg-gray-50 p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
+                                <div v-if="expandedWorkoutId === workout.id" class="border-t border-gray-100 bg-gray-50 p-3 sm:p-5 dark:border-zinc-800 dark:bg-zinc-900/40">
                                     <div class="space-y-3">
                                         <div
                                             v-for="(exercise, index) in workout.exercises"
@@ -156,7 +164,7 @@ const pastWorkouts = computed(() => {
                                             </div>
 
                                             <!-- Parámetros técnicos -->
-                                            <div class="grid gap-2 sm:grid-cols-3">
+                                            <div class="grid grid-cols-3 gap-2">
                                                 <div class="rounded bg-blue-50 px-3 py-2 dark:bg-blue-500/10">
                                                     <p class="text-xs font-medium text-blue-700 dark:text-blue-300">Series</p>
                                                     <p class="text-base font-semibold text-blue-900 dark:text-blue-300">{{ exercise.sets }}</p>
@@ -189,7 +197,7 @@ const pastWorkouts = computed(() => {
                 <!-- Entrenamientos pasados (colapsable) -->
                 <div v-if="pastWorkouts.length > 0" class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:border dark:border-zinc-800 dark:bg-zinc-950">
                     <details>
-                        <summary class="cursor-pointer border-b border-gray-200 p-6 hover:bg-gray-50 transition dark:border-zinc-800 dark:hover:bg-zinc-900/50">
+                        <summary class="cursor-pointer border-b border-gray-200 p-4 sm:p-6 hover:bg-gray-50 transition dark:border-zinc-800 dark:hover:bg-zinc-900/50">
                             <span class="text-base font-semibold text-gray-700 dark:text-zinc-200">Historial de entrenamientos</span>
                             <span class="ml-2 text-sm text-gray-400 dark:text-zinc-400">({{ pastWorkouts.length }})</span>
                         </summary>
@@ -204,14 +212,14 @@ const pastWorkouts = computed(() => {
                                 <div
                                     role="button"
                                     tabindex="0"
-                                    class="flex cursor-pointer items-center justify-between gap-4 p-5 hover:bg-gray-50 transition dark:hover:bg-zinc-900/50"
+                                    class="flex cursor-pointer items-center justify-between gap-3 p-4 hover:bg-gray-50 sm:gap-4 sm:p-5 transition dark:hover:bg-zinc-900/50"
                                     @click="expandedWorkoutId = expandedWorkoutId === `past-${workout.id}` ? null : `past-${workout.id}`"
                                     @keydown.enter="expandedWorkoutId = expandedWorkoutId === `past-${workout.id}` ? null : `past-${workout.id}`"
                                     @keydown.space="expandedWorkoutId = expandedWorkoutId === `past-${workout.id}` ? null : `past-${workout.id}`"
                                 >
                                     <div class="flex-1">
                                         <h3 class="text-sm font-semibold text-gray-900 dark:text-zinc-100">{{ workout.title }}</h3>
-                                        <div class="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+                                        <div class="mt-2 flex flex-wrap items-center gap-2 sm:gap-3">
                                             <p class="text-xs font-medium text-gray-500 dark:text-zinc-400">
                                                 📅 {{ formatDate(workout.workout_date) }}
                                             </p>
@@ -261,7 +269,7 @@ const pastWorkouts = computed(() => {
                                                 </div>
 
                                                 <!-- Parámetros técnicos -->
-                                                <div class="grid gap-2 sm:grid-cols-3">
+                                                <div class="grid grid-cols-3 gap-2">
                                                     <div class="rounded bg-blue-50 px-3 py-2 dark:bg-blue-500/10">
                                                         <p class="text-xs font-medium text-blue-700 dark:text-blue-300">Series</p>
                                                         <p class="text-base font-semibold text-blue-900 dark:text-blue-300">{{ exercise.sets }}</p>

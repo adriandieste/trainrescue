@@ -113,7 +113,7 @@ async function saveRow(row) {
 </script>
 
 <template>
-    <div class="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+    <div class="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
         <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
                 <h3 class="text-xl font-bold text-neutral-900 dark:text-zinc-100">Marcas personales</h3>
@@ -220,7 +220,7 @@ async function saveRow(row) {
         >
             <div
                 v-if="toast.show"
-                class="fixed bottom-4 right-4 z-50 max-w-sm rounded-xl border px-4 py-3 shadow-lg"
+                class="fixed bottom-24 left-4 right-4 z-50 rounded-xl sm:left-auto sm:max-w-sm md:bottom-4 border px-4 py-3 shadow-lg"
                 :class="toast.type === 'success'
                     ? 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/30 dark:bg-emerald-900/20 dark:text-emerald-400'
                     : 'border-red-200 bg-red-50 text-red-800 dark:border-red-900/30 dark:bg-red-900/20 dark:text-red-400'"

@@ -134,23 +134,23 @@ onUnmounted(() => {
 <template>
     <Head title="Calendario de Entrenamientos" />
     <GeneralLayout>
-        <div class="py-12">
+        <div class="md:py-4">
             <div class="mx-auto max-w-7xl space-y-6 sm:px-6 lg:px-8">
                 <!-- Calendario de planificación e historial -->
                 <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-zinc-950 dark:border dark:border-zinc-800">
-                    <div class="border-b border-gray-200 p-6 dark:border-zinc-800">
+                    <div class="border-b border-gray-200 p-4 sm:p-6 dark:border-zinc-800">
                         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <div>
-                                <h1 class="text-2xl font-semibold text-gray-900 dark:text-white">Calendario de planificación</h1>
+                                <h1 class="text-xl font-semibold sm:text-2xl text-gray-900 dark:text-white">Calendario de planificación</h1>
                                 <p class="mt-1 text-sm text-gray-600 dark:text-zinc-400">Revisa histórico y sesiones futuras con estados de cumplimiento.</p>
                             </div>
-                            <div class="flex items-center gap-2">
+                            <div class="grid grid-cols-3 gap-2 sm:flex sm:items-center">
                                 <button
                                     type="button"
                                     class="rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-semibold text-gray-700 transition hover:bg-gray-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
                                     @click="shiftCalendarMonth(-1)"
                                 >
-                                    Mes anterior
+                                    <span class="sm:hidden">Anterior</span><span class="hidden sm:inline">Mes anterior</span>
                                 </button>
                                 <button
                                     type="button"
@@ -164,7 +164,7 @@ onUnmounted(() => {
                                     class="rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-semibold text-gray-700 transition hover:bg-gray-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
                                     @click="shiftCalendarMonth(1)"
                                 >
-                                    Mes siguiente
+                                    <span class="sm:hidden">Siguiente</span><span class="hidden sm:inline">Mes siguiente</span>
                                 </button>
                             </div>
                         </div>
@@ -172,15 +172,15 @@ onUnmounted(() => {
                     </div>
 
                     <div class="p-4 sm:p-6">
-                        <div class="grid grid-cols-7 gap-2 text-center text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">
-                            <div v-for="label in calendarWeekdayLabels" :key="label" class="rounded bg-gray-50 py-2 dark:bg-zinc-900">{{ label }}</div>
+                        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold uppercase tracking-wide text-gray-500 sm:gap-2 sm:text-xs dark:text-zinc-400">
+                            <div v-for="label in calendarWeekdayLabels" :key="label" class="rounded bg-gray-50 py-1.5 sm:py-2 dark:bg-zinc-900">{{ label }}</div>
                         </div>
 
-                        <div class="mt-2 grid grid-cols-7 gap-2">
+                        <div class="mt-1 grid grid-cols-7 gap-1 sm:mt-2 sm:gap-2">
                             <div
                                 v-for="day in calendarDays"
                                 :key="day.key"
-                                class="min-h-28 rounded-lg border p-2 text-left transition"
+                                class="flex min-h-[3.25rem] flex-col items-center rounded-lg border p-1 text-left transition sm:block sm:min-h-28 sm:p-2"
                                 :class="[
                                     day.inCurrentMonth ? 'border-gray-200 bg-white dark:border-zinc-700 dark:bg-zinc-900' : 'border-gray-100 bg-gray-50/70 text-gray-400 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400',
                                     selectedCalendarDate === day.key ? 'ring-2 ring-blue-300 dark:ring-blue-500' : '',
@@ -191,14 +191,24 @@ onUnmounted(() => {
                                 @keydown.enter.prevent="selectCalendarDay(day.key)"
                                 @keydown.space.prevent="selectCalendarDay(day.key)"
                             >
-                                <div class="mb-1 flex items-center justify-between">
+                                <div class="flex items-center justify-between sm:mb-1">
                                     <span class="text-xs font-semibold dark:text-white">{{ day.day.getDate() }}</span>
-                                    <span v-if="day.workouts.length" class="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+                                    <span v-if="day.workouts.length" class="hidden rounded-full sm:inline bg-blue-100 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
                                         {{ day.workouts.length }}
                                     </span>
                                 </div>
 
-                                <div class="space-y-1">
+                                <!-- Móvil: un punto de color por entreno -->
+                                <div v-if="day.workouts.length" class="mt-1.5 flex flex-wrap justify-center gap-0.5 sm:hidden">
+                                    <span
+                                        v-for="workout in day.workouts.slice(0, 3)"
+                                        :key="`dot-${day.key}-${workout.id}`"
+                                        class="h-1.5 w-1.5 rounded-full"
+                                        :class="workout.completion_status === 'completed' ? 'bg-emerald-500' : workout.completion_status === 'pending' ? 'bg-rose-500' : 'bg-blue-500'"
+                                    ></span>
+                                </div>
+
+                                <div class="hidden space-y-1 sm:block">
                                     <div
                                         v-for="workout in day.workouts.slice(0, 2)"
                                         :key="`cal-${day.key}-${workout.id}`"
@@ -217,7 +227,7 @@ onUnmounted(() => {
                         </div>
 
                         <div class="mt-4 rounded-xl border border-gray-200 bg-gray-50 p-4 dark:border-zinc-800 dark:bg-zinc-900">
-                            <div class="mb-2 flex items-center justify-between">
+                            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
                                 <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Detalle del día {{ formatDate(selectedCalendarDate) }}</h3>
                                 <div class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wide">
                                     <span class="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>Completado</span>

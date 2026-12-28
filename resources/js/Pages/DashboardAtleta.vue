@@ -55,7 +55,7 @@ const todayWorkout = computed(() => props.entrenamientoHoy ?? null);
 <template>
     <Head title="Dashboard Socorrista" />
     <GeneralLayout>
-        <div class="py-12">
+        <div class="md:py-4">
             <div class="mx-auto max-w-7xl space-y-6 sm:px-6 lg:px-8">
                 <!-- Flash messages -->
                 <div
@@ -72,7 +72,7 @@ const todayWorkout = computed(() => props.entrenamientoHoy ?? null);
                 </div>
                 <!-- Invitaciones pendientes -->
                 <div v-if="pendingInvitations.length > 0" class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-zinc-950 dark:border dark:border-zinc-800">
-                    <div class="border-b border-gray-200 p-6 dark:border-zinc-800">
+                    <div class="border-b border-gray-200 p-4 sm:p-6 dark:border-zinc-800">
                         <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Invitaciones a clubs</h2>
                         <p class="mt-1 text-sm text-gray-600 dark:text-zinc-400">Tienes invitaciones pendientes de responder.</p>
                     </div>
@@ -80,7 +80,7 @@ const todayWorkout = computed(() => props.entrenamientoHoy ?? null);
                         <div
                             v-for="invitation in pendingInvitations"
                             :key="invitation.id"
-                            class="flex items-center justify-between gap-4 px-6 py-4"
+                            class="flex items-center justify-between gap-4 px-4 sm:px-6 py-4"
                         >
                             <div class="flex items-center gap-3">
                                 <div v-if="invitation.club.logo_url" class="h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-gray-200 dark:border-zinc-700">
@@ -115,7 +115,7 @@ const todayWorkout = computed(() => props.entrenamientoHoy ?? null);
                 </div>
                 <!-- Info del club -->
                 <div v-if="currentClub" class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-zinc-950 dark:border dark:border-zinc-800">
-                    <div class="flex flex-col gap-4 p-6 md:flex-row md:items-start">
+                    <div class="flex flex-col gap-4 p-4 sm:p-6 md:flex-row md:items-start">
                         <div v-if="currentClubLogoUrl" class="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-zinc-700 dark:bg-zinc-900">
                             <img :src="currentClubLogoUrl" :alt="currentClub.name" class="h-full w-full object-cover">
                         </div>
@@ -131,11 +131,11 @@ const todayWorkout = computed(() => props.entrenamientoHoy ?? null);
 
                 <!-- Entrenamiento de hoy -->
                 <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-zinc-950 dark:border dark:border-zinc-800">
-                    <div class="border-b border-gray-200 p-6 dark:border-zinc-800">
+                    <div class="border-b border-gray-200 p-4 sm:p-6 dark:border-zinc-800">
                         <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Entrenamiento de hoy</h2>
                     </div>
 
-                    <div v-if="todayWorkout" class="p-6">
+                    <div v-if="todayWorkout" class="p-4 sm:p-6">
                         <div class="rounded-xl border border-blue-200 bg-blue-50 p-4 dark:border-blue-900/30 dark:bg-blue-900/20">
                             <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                                 <div class="flex-1">
@@ -216,14 +216,14 @@ const todayWorkout = computed(() => props.entrenamientoHoy ?? null);
                         </div>
                     </div>
 
-                    <div v-else class="p-6">
+                    <div v-else class="p-4 sm:p-6">
                         <p class="rounded-lg border border-dashed border-gray-300 bg-gray-50 px-4 py-3 text-sm font-medium text-gray-700 dark:border-zinc-700 dark:bg-zinc-900/30 dark:text-zinc-400">
                             Día de descanso
                         </p>
                     </div>
                 </div>
                 <!-- Compañeros de club -->
-                <div v-if="currentClub" class="overflow-hidden bg-white shadow-sm sm:rounded-lg p-6 dark:bg-zinc-950 dark:border dark:border-zinc-800">
+                <div v-if="currentClub" class="overflow-hidden bg-white shadow-sm sm:rounded-lg p-4 sm:p-6 dark:bg-zinc-950 dark:border dark:border-zinc-800">
                     <SocorristasClub :clubmates="clubmates" :club-name="currentClub.name" />
                 </div>
             </div>

@@ -69,7 +69,7 @@ function alCambiarLogo(event) {
 
 <template>
     <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-zinc-900">
-        <div class="p-6 text-gray-900 dark:text-zinc-100">
+        <div class="p-4 sm:p-6 text-gray-900 dark:text-zinc-100">
             <p class="mb-6 text-sm text-gray-600 dark:text-zinc-300">
                 {{ intro }}
             </p>
