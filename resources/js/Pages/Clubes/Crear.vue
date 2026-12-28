@@ -21,12 +21,6 @@ function enviarFormulario() {
     <Head title="Crear Club" />
 
     <GeneralLayout>
-        <template #header>
-            <h2 class="text-xl font-semibold leading-tight text-gray-800 dark:text-zinc-100">
-                Crear Club Deportivo
-            </h2>
-        </template>
-
         <div class="md:py-4">
             <div class="mx-auto max-w-2xl sm:px-6 lg:px-8">
                 <FormularioClub
