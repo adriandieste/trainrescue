@@ -17,12 +17,26 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use App\Notifications\VerifyEmailNotification;
 
-#[Fillable(['name', 'email', 'password', 'rol', 'age_category', 'club_id', 'avatar', 'google_id', 'google_avatar', 'email_verified_at'])]
+#[Fillable(['name', 'email', 'password', 'has_password', 'rol', 'age_category', 'club_id', 'club_joined_at', 'avatar', 'google_id', 'google_avatar', 'email_verified_at'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    protected $attributes = [
+        'has_password' => true,
+    ];
+
+    protected static function booted(): void
+    {
+        // La fecha de entrada acompaña siempre al club actual.
+        static::saving(function (User $user): void {
+            if ($user->isDirty('club_id') && ! $user->isDirty('club_joined_at')) {
+                $user->club_joined_at = $user->club_id ? now() : null;
+            }
+        });
+    }
 
     /**
      * Get the attributes that should be cast.
@@ -34,6 +48,8 @@ class User extends Authenticatable implements MustVerifyEmail
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'has_password' => 'boolean',
+            'club_joined_at' => 'datetime',
         ];
     }
 

@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\GuardarInvitacionClubRequest;
 use App\Models\ClubInvitation;
 use App\Models\ClubJoinRequest;
-use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 
@@ -43,7 +42,7 @@ class ClubInvitationController extends Controller
         }
 
         DB::transaction(function () use ($clubInvitation, $user) {
-            User::whereKey($user->id)->update(['club_id' => $clubInvitation->club_id]);
+            $user->update(['club_id' => $clubInvitation->club_id]);
             ClubInvitation::where('invited_user_id', $user->id)->delete();
             ClubJoinRequest::where('user_id', $user->id)->delete();
         });

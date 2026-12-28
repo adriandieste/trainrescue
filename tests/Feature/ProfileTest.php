@@ -274,6 +274,7 @@ class ProfileTest extends TestCase
         $athlete = User::factory()->create([
             'rol' => 'socorrista',
             'club_id' => $club->id,
+            'club_joined_at' => now()->subMonth(),
         ]);
 
         $clubWorkout = Workout::create([
@@ -431,12 +432,22 @@ class ProfileTest extends TestCase
 
     public function test_trainer_can_read_another_athletes_personal_bests_but_socorrista_cannot(): void
     {
+        $club = Club::create(['name' => 'Club Marcas']);
+        $otherClub = Club::create(['name' => 'Otro Club']);
         $athlete = User::factory()->create([
             'rol' => 'socorrista',
+            'club_id' => $club->id,
         ]);
         $trainer = User::factory()->create([
             'rol' => 'entrenador',
+            'club_id' => $club->id,
         ]);
+        $foreignTrainer = User::factory()->create([
+            'rol' => 'entrenador',
+            'club_id' => $otherClub->id,
+        ]);
+        $clublessTrainer = User::factory()->create(['rol' => 'entrenador']);
+        $clublessAthlete = User::factory()->create(['rol' => 'socorrista']);
         $otherAthlete = User::factory()->create([
             'rol' => 'socorrista',
         ]);
@@ -465,5 +476,46 @@ class ProfileTest extends TestCase
             ->actingAs($otherAthlete)
             ->getJson(route('users.personal-bests.index', $athlete))
             ->assertForbidden();
+
+        $this
+            ->actingAs($foreignTrainer)
+            ->getJson(route('users.personal-bests.index', $athlete))
+            ->assertForbidden();
+
+        $this
+            ->actingAs($clublessTrainer)
+            ->getJson(route('users.personal-bests.index', $clublessAthlete))
+            ->assertForbidden();
+    }
+
+    public function test_google_account_without_password_is_deleted_by_confirming_the_email(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'google@example.com',
+            'google_id' => 'google-1',
+            'has_password' => false,
+        ]);
+
+        $this->actingAs($user)->from('/profile')
+            ->delete('/profile', ['email' => 'otro@example.com'])
+            ->assertSessionHasErrors('email');
+        $this->assertNotNull($user->fresh());
+
+        $this->actingAs($user)
+            ->delete('/profile', ['email' => ' Google@example.com '])
+            ->assertSessionHasNoErrors()
+            ->assertRedirect('/');
+        $this->assertGuest();
+        $this->assertNull($user->fresh());
+    }
+
+    public function test_account_with_password_cannot_be_deleted_by_confirming_the_email(): void
+    {
+        $user = User::factory()->create(['google_id' => 'google-2']);
+
+        $this->actingAs($user)->from('/profile')
+            ->delete('/profile', ['email' => $user->email])
+            ->assertSessionHasErrors('password');
+        $this->assertNotNull($user->fresh());
     }
 }

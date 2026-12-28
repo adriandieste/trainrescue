@@ -57,6 +57,7 @@ class GoogleAuthController extends Controller
                 'name' => $googleUser->getName() ?: $googleUser->getNickname() ?: 'Usuario Google',
                 'email' => $email,
                 'password' => Str::random(40),
+                'has_password' => false,
                 'google_id' => $googleUser->getId(),
                 'google_avatar' => $googleUser->getAvatar(),
                 'email_verified_at' => now(),

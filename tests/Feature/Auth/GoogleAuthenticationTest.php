@@ -41,6 +41,7 @@ class GoogleAuthenticationTest extends TestCase
             'email' => 'nuevo.google@example.com',
             'name' => 'Usuario Nuevo',
             'google_id' => 'google-100',
+            'has_password' => false,
             'google_avatar' => 'https://avatar.example/new.jpg',
         ]);
     }

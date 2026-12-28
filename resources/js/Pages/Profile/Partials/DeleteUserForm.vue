@@ -5,27 +5,32 @@ import InputLabel from '@/Components/InputLabel.vue';
 import Modal from '@/Components/Modal.vue';
 import SecondaryButton from '@/Components/SecondaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
-import { useForm } from '@inertiajs/vue3';
-import { nextTick, ref } from 'vue';
+import { useForm, usePage } from '@inertiajs/vue3';
+import { computed, nextTick, ref } from 'vue';
 
 const confirmingUserDeletion = ref(false);
-const passwordInput = ref(null);
+const confirmationInput = ref(null);
+
+// Las cuentas creadas con Google no tienen contraseña conocida: confirman con su correo.
+const user = computed(() => usePage().props.auth.user);
+const hasPassword = computed(() => user.value?.has_password !== false);
 
 const form = useForm({
     password: '',
+    email: '',
 });
 
 const confirmUserDeletion = () => {
     confirmingUserDeletion.value = true;
 
-    nextTick(() => passwordInput.value.focus());
+    nextTick(() => confirmationInput.value.focus());
 };
 
 const deleteUser = () => {
     form.delete(route('profile.destroy'), {
         preserveScroll: true,
         onSuccess: () => closeModal(),
-        onError: () => passwordInput.value.focus(),
+        onError: () => confirmationInput.value.focus(),
         onFinish: () => form.reset(),
     });
 };
@@ -62,10 +67,12 @@ const closeModal = () => {
                 </h2>
 
                 <p class="mt-1 text-sm text-gray-600 dark:text-zinc-300">
-                    Esta acción es irreversible. Introduce tu contraseña para confirmar la eliminación permanente.
+                    Esta acción es irreversible.
+                    <template v-if="hasPassword">Introduce tu contraseña para confirmar la eliminación permanente.</template>
+                    <template v-else>Escribe tu correo, <strong class="break-all">{{ user.email }}</strong>, para confirmar la eliminación permanente.</template>
                 </p>
 
-                <div class="mt-6">
+                <div v-if="hasPassword" class="mt-6">
                     <InputLabel
                         for="password"
                         value="Contraseña"
@@ -74,7 +81,7 @@ const closeModal = () => {
 
                     <TextInput
                         id="password"
-                        ref="passwordInput"
+                        ref="confirmationInput"
                         v-model="form.password"
                         type="password"
                         class="mt-1 block w-3/4"
@@ -83,6 +90,27 @@ const closeModal = () => {
                     />
 
                     <InputError :message="form.errors.password" class="mt-2" />
+                </div>
+
+                <div v-else class="mt-6">
+                    <InputLabel
+                        for="delete_account_email"
+                        value="Correo electrónico"
+                        class="sr-only"
+                    />
+
+                    <TextInput
+                        id="delete_account_email"
+                        ref="confirmationInput"
+                        v-model="form.email"
+                        type="email"
+                        autocomplete="off"
+                        class="mt-1 block w-3/4"
+                        placeholder="Correo electrónico"
+                        @keyup.enter="deleteUser"
+                    />
+
+                    <InputError :message="form.errors.email" class="mt-2" />
                 </div>
 
                 <div class="mt-6 flex justify-end">

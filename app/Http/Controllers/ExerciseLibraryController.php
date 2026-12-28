@@ -130,9 +130,8 @@ class ExerciseLibraryController extends Controller
 
             $workouts = (clone $baseQuery)
                 ->when($supportsTemplates, fn ($query) => $query->where('is_template', false))
-                ->orderBy('workout_date')
+                ->orderByDesc('workout_date')
                 ->orderByDesc('created_at')
-                ->limit(20)
                 ->get()
                 ->map(fn (Workout $workout) => $this->mapWorkoutForBuilder($workout, $request))
                 ->values();

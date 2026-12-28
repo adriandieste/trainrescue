@@ -1084,6 +1084,25 @@ class WorkoutBuilderTest extends TestCase
         Notification::assertNotSentTo($member1, WorkoutAsignadoNotification::class);
         Notification::assertNotSentTo($member2, WorkoutAsignadoNotification::class);
     }
+
+    public function test_library_lists_every_workout_with_the_newest_first(): void
+    {
+        $trainer = User::factory()->create(['rol' => 'entrenador']);
+
+        foreach (range(1, 25) as $day) {
+            Workout::create([
+                'creator_user_id' => $trainer->id,
+                'title' => "Sesion {$day}",
+                'workout_date' => now()->startOfDay()->addDays($day)->toDateString(),
+                'target_scope' => 'club',
+                'is_template' => false,
+            ]);
+        }
+
+        $this->actingAs($trainer)->get(route('exercises.library'))
+            ->assertInertia(fn ($page) => $page
+                ->has('entrenamientos', 25)
+                ->where('entrenamientos.0.title', 'Sesion 25')
+                ->where('entrenamientos.24.title', 'Sesion 1'));
+    }
 }
-
-

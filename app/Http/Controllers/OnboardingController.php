@@ -13,6 +13,9 @@ class OnboardingController extends Controller
      */
     public function updateRole(Request $request): RedirectResponse
     {
+        // El rol solo se elige una vez. Después, lo cambia el administrador del club.
+        abort_if($request->user()->rol !== null, 403, 'Ya has elegido un rol.');
+
         $request->validate([
             'rol' => ['required', 'string', 'in:socorrista,entrenador'],
         ], [
