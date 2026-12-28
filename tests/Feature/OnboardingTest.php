@@ -71,6 +71,17 @@ class OnboardingTest extends TestCase
         $this->assertSame('entrenador', $user->fresh()->rol);
     }
 
+    public function test_user_with_rol_cannot_change_it_through_onboarding(): void
+    {
+        $user = User::factory()->create(['rol' => 'socorrista']);
+
+        $this->actingAs($user)
+            ->post('/onboarding/update-rol', ['rol' => 'entrenador'])
+            ->assertForbidden();
+
+        $this->assertSame('socorrista', $user->fresh()->rol);
+    }
+
     public function test_update_rol_rejects_invalid_value(): void
     {
         $user = User::factory()->create(['rol' => null]);

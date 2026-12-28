@@ -9,7 +9,13 @@ class PersonalBestPolicy
 {
     public function viewForUser(User $user, User $target): bool
     {
-        return $user->is($target) || $user->rol === 'entrenador';
+        if ($user->is($target)) {
+            return true;
+        }
+
+        return $user->rol === 'entrenador'
+            && $user->club_id !== null
+            && $user->club_id === $target->club_id;
     }
 
     public function createForUser(User $user, User $target): bool

@@ -287,7 +287,7 @@ class ClubController extends Controller
         }
 
         DB::transaction(function () use ($club) {
-            User::where('club_id', $club->id)->update(['club_id' => null]);
+            User::where('club_id', $club->id)->update(['club_id' => null, 'club_joined_at' => null]);
             $club->joinRequests()->delete();
             $club->delete();
         });

@@ -70,6 +70,11 @@ class AttendanceStats
         $query = DB::table('workouts as w')
             ->where('w.club_id', $user->club_id)
             ->whereDate('w.workout_date', '<=', self::today())
+            ->when($user->club_joined_at, fn (QueryBuilder $query) => $query
+                ->where(fn (QueryBuilder $since) => self::sinceJoiningOrCompleted(
+                    $since->whereDate('w.workout_date', '>=', $user->club_joined_at->toDateString()),
+                    fn (QueryBuilder $completion) => $completion->where('wc.user_id', $user->id),
+                )))
             ->where(function (QueryBuilder $scope) use ($user) {
                 $scope->where('w.target_scope', 'club');
 
@@ -133,6 +138,12 @@ class AttendanceStats
             ->selectRaw('COUNT(DISTINCT w.id)')
             ->whereColumn('w.club_id', $userTable . '.club_id')
             ->whereDate('w.workout_date', '<=', self::today())
+            ->where(fn (QueryBuilder $since) => self::sinceJoiningOrCompleted(
+                $since
+                    ->whereNull($userTable . '.club_joined_at')
+                    ->orWhereRaw('DATE(w.workout_date) >= DATE(' . $since->getGrammar()->wrap($userTable . '.club_joined_at') . ')'),
+                fn (QueryBuilder $completion) => $completion->whereColumn('wc.user_id', $userTable . '.id'),
+            ))
             ->where(function (QueryBuilder $scope) use ($userTable) {
                 $scope->where('w.target_scope', 'club');
 
@@ -189,6 +200,23 @@ class AttendanceStats
         }
 
         return $query;
+    }
+
+    /**
+     * Las sesiones anteriores a la entrada en el club solo cuentan si el socorrista las completó.
+     */
+    private static function sinceJoiningOrCompleted(QueryBuilder $since, callable $forUser): QueryBuilder
+    {
+        if (! self::supportsCompletionsTable()) {
+            return $since;
+        }
+
+        return $since->orWhereExists(fn (QueryBuilder $completion) => $forUser(
+            $completion
+                ->selectRaw('1')
+                ->from('workout_completions as wc')
+                ->whereColumn('wc.workout_id', 'w.id')
+        ));
     }
 
     private static function emptyStats(): array
