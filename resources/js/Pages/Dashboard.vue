@@ -3,6 +3,8 @@ import Dropdown from '@/Components/Dropdown.vue';
 import GeneralLayout from '@/Layouts/GeneralLayout.vue';
 import { Head, usePage, Link, useForm, router } from '@inertiajs/vue3';
 import { ref, computed, onMounted } from 'vue';
+import ClubInviteLink from '@/Components/ClubInviteLink.vue';
+import { effortLabel } from '@/utils/effort';
 import DeleteClubForm from '@/Pages/Clubes/Partials/FormularioEliminarClub.vue';
 
 const props = defineProps({
@@ -10,6 +12,8 @@ const props = defineProps({
     pendingInvitations: { type: Array,  default: () => [] },
     searchResults:      { type: Array,  default: () => [] },
     filters:            { type: Object, default: () => ({ search: '' }) },
+    inviteUrl:          { type: String, default: null },
+    recentFeedback:     { type: Array,  default: () => [] },
 });
 
 const page = usePage();
@@ -244,6 +248,8 @@ function removeMember() {
                         </div>
 
                         <div v-if="showInvitePanel" class="mt-6 rounded-xl border border-blue-100 dark:border-blue-900 bg-blue-50 dark:bg-blue-900/20 p-4">
+                            <ClubInviteLink v-if="inviteUrl" :url="inviteUrl" :club="currentClub" class="mb-6 border-b border-blue-100 pb-6 dark:border-blue-900" />
+
                             <h4 class="mb-3 text-sm font-semibold text-blue-800 dark:text-blue-400">Buscar e invitar socorristas</h4>
 
                             <form class="flex flex-col gap-3 md:flex-row" @submit.prevent="submitMemberSearch">
@@ -493,6 +499,22 @@ function removeMember() {
                         </div>
 
                     </div>
+                </div>
+
+                <div v-if="recentFeedback.length > 0" class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:border dark:border-zinc-800 dark:bg-zinc-950">
+                    <h3 class="p-4 pb-2 text-lg font-semibold text-gray-900 sm:px-6 sm:pt-6 dark:text-white">Últimas valoraciones</h3>
+                    <ul class="divide-y divide-gray-100 dark:divide-zinc-800">
+                        <li v-for="item in recentFeedback" :key="item.id">
+                            <Link :href="route('workouts.feedback', item.workout_id)" class="block px-4 py-3 transition hover:bg-gray-50 sm:px-6 dark:hover:bg-zinc-900">
+                                <p class="text-sm text-gray-900 dark:text-zinc-100"><strong class="font-semibold">{{ item.athlete }}</strong> · {{ item.workout_title }}</p>
+                                <p class="mt-0.5 truncate text-sm text-gray-500 dark:text-zinc-400">
+                                    <template v-if="item.effort">Esfuerzo {{ item.effort }}/10 ({{ effortLabel(item.effort).toLowerCase() }})</template>
+                                    <template v-if="item.has_times">{{ item.effort ? ' · ' : '' }}Con tiempos</template>
+                                    <template v-if="item.comment">{{ item.effort || item.has_times ? ' · ' : '' }}«{{ item.comment }}»</template>
+                                </p>
+                            </Link>
+                        </li>
+                    </ul>
                 </div>
 
                 <div v-if="canManageClub && pendingRequestsCount > 0" class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-zinc-900">

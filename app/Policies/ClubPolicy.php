@@ -11,4 +11,9 @@ class ClubPolicy
     {
         return $user->rol === 'entrenador' && $user->id === $club->admin_user_id;
     }
+
+    public function manageInviteLink(User $user, Club $club): bool
+    {
+        return $user->rol === 'entrenador' && $user->id === $club->admin_user_id;
+    }
 }

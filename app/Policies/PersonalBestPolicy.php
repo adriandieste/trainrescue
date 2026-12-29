@@ -3,6 +3,7 @@
 namespace App\Policies;
 
 use App\Models\PersonalBest;
+use App\Models\PersonalBestRecord;
 use App\Models\User;
 
 class PersonalBestPolicy
@@ -21,6 +22,11 @@ class PersonalBestPolicy
     public function createForUser(User $user, User $target): bool
     {
         return $user->is($target);
+    }
+
+    public function deleteRecord(User $user, PersonalBestRecord $record): bool
+    {
+        return $user->id === $record->user_id;
     }
 
     public function update(User $user, PersonalBest $personalBest): bool

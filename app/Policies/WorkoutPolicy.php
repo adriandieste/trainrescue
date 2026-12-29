@@ -41,6 +41,17 @@ class WorkoutPolicy
         return $user->club?->admin_user_id === $user->id;
     }
 
+    /**
+     * Las valoraciones de un entreno de club las ven los entrenadores de ese club.
+     */
+    public function viewFeedback(User $user, Workout $workout): bool
+    {
+        return $user->rol === 'entrenador'
+            && ! $workout->is_template
+            && $user->club_id !== null
+            && $user->club_id === $workout->club_id;
+    }
+
     public function delete(User $user, Workout $workout): bool
     {
         return $this->update($user, $workout);

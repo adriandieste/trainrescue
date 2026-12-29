@@ -36,6 +36,30 @@ class PersonalBest extends Model
         return $this->belongsTo(PerformanceTest::class);
     }
 
+    /**
+     * Deja como mejor marca el tiempo más bajo del historial, o ninguna si está vacío.
+     */
+    public static function syncFromHistory(int $userId, int $performanceTestId): ?self
+    {
+        $key = ['user_id' => $userId, 'performance_test_id' => $performanceTestId];
+
+        $best = PersonalBestRecord::where($key)
+            ->orderBy('time_centiseconds')
+            ->orderBy('recorded_at')
+            ->first();
+
+        if (! $best) {
+            self::where($key)->delete();
+
+            return null;
+        }
+
+        return self::updateOrCreate($key, [
+            'time_centiseconds' => $best->time_centiseconds,
+            'recorded_at' => $best->recorded_at->toDateString(),
+        ]);
+    }
+
     public function getFormattedTimeAttribute(): string
     {
         return ChronoTime::fromCentiseconds((int) $this->time_centiseconds);

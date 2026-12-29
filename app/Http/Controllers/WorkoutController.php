@@ -9,11 +9,12 @@ use App\Models\User;
 use App\Models\Workout;
 use App\Models\WorkoutExercise;
 use App\Notifications\WorkoutAsignadoNotification;
+use App\Support\WorkoutNotifier;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
 
 class WorkoutController extends Controller
@@ -48,7 +49,7 @@ class WorkoutController extends Controller
         $successMessage = $this->buildSuccessMessage($workout, $validated, 'created');
 
         if (! $workout->is_template) {
-            $this->dispatchNotifications($workout, $validated, $trainer->id);
+            WorkoutNotifier::send($workout->recipients()->get(), $workout, WorkoutAsignadoNotification::NUEVO);
         }
 
         return redirect()
@@ -62,6 +63,9 @@ class WorkoutController extends Controller
 
         $validated = $request->validated();
         $trainer   = $request->user();
+
+        $previousDate = $workout->workout_date;
+        $previousRecipientIds = $workout->is_template ? [] : $workout->recipients()->pluck('id')->all();
 
         DB::transaction(function () use ($validated, $trainer, $workout) {
             $workout->update([
@@ -90,7 +94,7 @@ class WorkoutController extends Controller
         $successMessage = $this->buildSuccessMessage($fresh, $validated, 'updated');
 
         if (! $fresh->is_template) {
-            $this->dispatchNotifications($fresh, $validated, $trainer->id);
+            $this->notifyUpdate($fresh, $previousRecipientIds, $previousDate);
         }
 
         return redirect()
@@ -151,7 +155,17 @@ class WorkoutController extends Controller
             'workout_date' => ['required', 'date_format:Y-m-d'],
         ]);
 
+        $previousDate = $workout->workout_date;
         $workout->update(['workout_date' => $request->input('workout_date')]);
+
+        if (! $workout->is_template && $previousDate?->toDateString() !== $workout->workout_date->toDateString()) {
+            WorkoutNotifier::send(
+                $workout->recipients()->get(),
+                $workout,
+                WorkoutAsignadoNotification::FECHA,
+                $previousDate,
+            );
+        }
 
         return response()->json([
             'message' => 'Entrenamiento reprogramado con éxito',
@@ -194,39 +208,27 @@ class WorkoutController extends Controller
             : 'Entrenamiento actualizado correctamente.';
     }
 
-    private function dispatchNotifications(Workout $workout, array $validated, int $trainerId): void
+    /**
+     * Avisa de los cambios: quien ya tenía el entreno recibe el cambio de fecha; quien no, un entreno nuevo.
+     *
+     * @param array<int, int> $previousRecipientIds
+     */
+    private function notifyUpdate(Workout $workout, array $previousRecipientIds, ?Carbon $previousDate): void
     {
-        match ($workout->target_scope) {
-            'club'  => $this->notifyClubMembers($workout, $trainerId),
-            'grupo' => $this->notifyGroupMembers($workout, $validated['assigned_user_ids'] ?? [], $trainerId),
-            default => null,
-        };
-    }
+        [$existing, $new] = $workout->recipients()
+            ->get()
+            ->partition(fn (User $user) => in_array($user->id, $previousRecipientIds, true));
 
-    private function notifyClubMembers(Workout $workout, int $excludeUserId): void
-    {
-        $members = User::where('club_id', $workout->club_id)
-            ->where('id', '!=', $excludeUserId)
-            ->get();
+        WorkoutNotifier::send($new, $workout, WorkoutAsignadoNotification::NUEVO);
 
-        if ($members->isNotEmpty()) {
-            Notification::send($members, new WorkoutAsignadoNotification($workout));
-        }
-    }
+        $dateChanged = $previousDate?->toDateString() !== $workout->workout_date?->toDateString();
 
-    private function notifyGroupMembers(Workout $workout, array $userIds, int $excludeUserId): void
-    {
-        if (empty($userIds)) {
-            return;
-        }
-
-        $members = User::whereIn('id', $userIds)
-            ->where('id', '!=', $excludeUserId)
-            ->get();
-
-        if ($members->isNotEmpty()) {
-            Notification::send($members, new WorkoutAsignadoNotification($workout));
-        }
+        WorkoutNotifier::send(
+            $existing,
+            $workout,
+            $dateChanged ? WorkoutAsignadoNotification::FECHA : WorkoutAsignadoNotification::ACTUALIZADO,
+            $dateChanged ? $previousDate : null,
+        );
     }
 
     private function syncWorkoutExercises(Workout $workout, array $exerciseInputs, int $trainerId): void

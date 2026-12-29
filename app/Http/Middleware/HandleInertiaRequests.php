@@ -39,6 +39,7 @@ class HandleInertiaRequests extends Middleware
             ],
             'mustSelectRole' => fn () => $request->user() !== null && $request->user()->rol === null,
             'notifications' => fn () => $this->resolveNotifications($request),
+            'pushPublicKey' => fn () => $request->user()?->isSocorrista() ? (config('webpush.vapid.public_key') ?: null) : null,
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error'   => fn () => $request->session()->get('error'),
@@ -93,6 +94,8 @@ class HandleInertiaRequests extends Middleware
                 ->get()
                 ->map(fn ($n) => [
                     'id'                     => $n->id,
+                    'kind'                   => $n->data['kind'] ?? WorkoutAsignadoNotification::NUEVO,
+                    'previous_date_formatted' => $n->data['previous_date_formatted'] ?? null,
                     'workout_id'             => $n->data['workout_id'],
                     'workout_title'          => $n->data['workout_title'],
                     'workout_date_formatted' => $n->data['workout_date_formatted'] ?? null,

@@ -5,15 +5,23 @@ use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ClubController;
 use App\Http\Controllers\ClubInvitationController;
+use App\Http\Controllers\ClubInviteLinkController;
 use App\Http\Controllers\ExerciseLibraryController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PersonalBestController;
+use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\WorkoutController;
+use App\Http\Controllers\WorkoutFeedbackController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return redirect()->route('login');
 });
+
+// Enlace de invitación al club (el mismo que lleva el código QR). También lo abre quien no tiene cuenta.
+Route::get('/unirse/{code}', [ClubInviteLinkController::class, 'show'])
+    ->middleware('throttle:30,1')
+    ->name('clubs.join.show');
 
 Route::middleware(['auth', 'verified'])->group(function () {
 
@@ -35,6 +43,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/workouts/{workout}', [WorkoutController::class, 'destroy'])->name('workouts.destroy');
         Route::post('/workouts/{workout}/duplicate', [WorkoutController::class, 'duplicate'])->name('workouts.duplicate');
         Route::patch('/workouts/{workout}/reschedule', [WorkoutController::class, 'reschedule'])->name('workouts.reschedule');
+        Route::get('/workouts/{workout}/valoraciones', [WorkoutFeedbackController::class, 'show'])->name('workouts.feedback');
+        Route::post('/clubs/{club}/invite-link', [ClubInviteLinkController::class, 'regenerate'])->name('clubs.invite-link.regenerate');
         Route::get('/clubs/create', [ClubController::class, 'crear'])->name('clubs.create');
         Route::post('/clubs', [ClubController::class, 'guardar'])->name('clubs.store');
         Route::get('/clubs/{club}/edit', [ClubController::class, 'editar'])->name('clubs.edit');
@@ -55,12 +65,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/clubs/groups', [ClubController::class, 'listGroups'])->name('clubs.groups.list');
     });
 
+    Route::post('/unirse/{code}', [ClubInviteLinkController::class, 'join'])->middleware('throttle:30,1')->name('clubs.join.store');
     Route::post('/club-invitations/{clubInvitation}/accept', [ClubInvitationController::class, 'accept'])->name('club-invitations.accept');
     Route::post('/club-invitations/{clubInvitation}/reject', [ClubInvitationController::class, 'reject'])->name('club-invitations.reject');
     Route::patch('/workouts/{workout}/complete', [DashboardController::class, 'markWorkoutCompleted'])->name('workouts.complete');
 
     Route::patch('/notificaciones/{id}/leer', [NotificationController::class, 'markAsRead'])->name('notifications.mark-read');
     Route::patch('/notificaciones/leer-todas', [NotificationController::class, 'markAllAsRead'])->name('notifications.mark-all-read');
+
+    Route::post('/avisos/dispositivo', [PushSubscriptionController::class, 'store'])->name('push.store');
+    Route::delete('/avisos/dispositivo', [PushSubscriptionController::class, 'destroy'])->name('push.destroy');
+    Route::post('/avisos/prueba', [PushSubscriptionController::class, 'test'])->middleware('throttle:6,1')->name('push.test');
 
 });
 
@@ -77,6 +92,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/profile/personal-bests', [PersonalBestController::class, 'index'])->name('profile.personal-bests.index');
     Route::patch('/profile/personal-bests/{performanceTest}', [PersonalBestController::class, 'update'])->name('profile.personal-bests.update');
+    Route::delete('/profile/personal-best-records/{record}', [PersonalBestController::class, 'destroyRecord'])->name('profile.personal-best-records.destroy');
+    Route::get('/users/{user}/personal-bests/{performanceTest}/history', [PersonalBestController::class, 'history'])->name('users.personal-bests.history');
     Route::get('/users/{user}/personal-bests', [PersonalBestController::class, 'index'])->name('users.personal-bests.index');
 
     Route::post('/onboarding/update-rol', [OnboardingController::class, 'updateRole'])->name('onboarding.update-rol');

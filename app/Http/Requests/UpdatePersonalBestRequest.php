@@ -24,6 +24,21 @@ class UpdatePersonalBestRequest extends FormRequest
                     }
                 },
             ],
+            'recorded_at' => [
+                'nullable',
+                'date_format:Y-m-d',
+                'after:1950-01-01',
+                'before_or_equal:'.now(config('app.local_timezone'))->toDateString(),
+            ],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'recorded_at.date_format' => 'La fecha no es válida.',
+            'recorded_at.after' => 'La fecha no es válida.',
+            'recorded_at.before_or_equal' => 'La fecha no puede ser futura.',
         ];
     }
 }

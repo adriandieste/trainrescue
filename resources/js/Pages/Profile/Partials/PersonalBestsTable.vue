@@ -1,6 +1,9 @@
 <script setup>
 import axios from 'axios';
 import { computed, reactive, ref, watch } from 'vue';
+import MarksHistoryModal from '@/Components/MarksHistoryModal.vue';
+import { completeChrono, isValidChrono, normalizeChronoInput } from '@/utils/chrono';
+import { formatDate, todayKey } from '@/utils/dates';
 
 const props = defineProps({
     tests: {
@@ -11,14 +14,19 @@ const props = defineProps({
         type: Boolean,
         default: true,
     },
+    userId: {
+        type: Number,
+        required: true,
+    },
 });
-
-const TIME_PATTERN = /^\d{1,2}:\d{2}\.\d{2}$/;
 
 const rows = ref([]);
 const editingTestId = ref(null);
 const savingTestId = ref(null);
 const drafts = reactive({});
+const draftDate = ref(todayKey());
+const historyTest = ref(null);
+const showHistory = ref(false);
 const rowErrors = reactive({});
 const toast = ref({ show: false, type: 'success', message: '' });
 
@@ -47,23 +55,10 @@ function showToast(message, type = 'success') {
     }, 2500);
 }
 
-function normalizeChronoInput(value) {
-    const digits = String(value ?? '').replace(/\D/g, '').slice(0, 6);
-
-    if (digits.length <= 2) {
-        return digits;
-    }
-
-    if (digits.length <= 4) {
-        return `${digits.slice(0, digits.length - 2)}:${digits.slice(-2)}`;
-    }
-
-    return `${digits.slice(0, digits.length - 4)}:${digits.slice(-4, -2)}.${digits.slice(-2)}`;
-}
-
 function beginEdit(row) {
     editingTestId.value = row.id;
-    drafts[row.id] = row.personal_best?.time ?? '';
+    drafts[row.id] = '';
+    draftDate.value = todayKey();
     rowErrors[row.id] = '';
 }
 
@@ -73,15 +68,31 @@ function cancelEdit(rowId) {
     rowErrors[rowId] = '';
 }
 
-function updateDraft(rowId, value) {
-    drafts[rowId] = normalizeChronoInput(value);
+function updateDraft(rowId, input) {
+    drafts[rowId] = normalizeChronoInput(input.value);
+    input.value = drafts[rowId];
     rowErrors[rowId] = '';
 }
 
-async function saveRow(row) {
-    const draft = String(drafts[row.id] ?? '').trim();
+function applyBest(testId, data) {
+    const row = rows.value.find((item) => item.id === testId);
+    if (!row) return;
+    row.personal_best = data.personal_best;
+    row.records_count = data.records_count;
+}
 
-    if (!TIME_PATTERN.test(draft)) {
+function openHistory(row) {
+    historyTest.value = row;
+    showHistory.value = true;
+}
+
+async function saveRow(row) {
+    if (savingTestId.value === row.id) return;
+
+    const draft = completeChrono(drafts[row.id]);
+    drafts[row.id] = draft;
+
+    if (!isValidChrono(draft)) {
         rowErrors[row.id] = 'Usa el formato MM:SS.mm';
         return;
     }
@@ -92,17 +103,16 @@ async function saveRow(row) {
     try {
         const { data } = await axios.patch(route('profile.personal-bests.update', row.id), {
             time: draft,
+            recorded_at: draftDate.value || null,
         });
 
-        const targetRow = rows.value.find((item) => item.id === row.id);
-        if (targetRow) {
-            targetRow.personal_best = data.personal_best;
-        }
+        applyBest(row.id, data);
 
         editingTestId.value = null;
         showToast(data.message ?? 'Marca actualizada.', 'success');
     } catch (error) {
         rowErrors[row.id] = error.response?.data?.errors?.time?.[0]
+            ?? error.response?.data?.errors?.recorded_at?.[0]
             ?? error.response?.data?.message
             ?? 'No se pudo guardar la marca.';
         showToast('No se pudo actualizar la marca.', 'error');
@@ -118,7 +128,7 @@ async function saveRow(row) {
             <div>
                 <h3 class="text-xl font-bold text-neutral-900 dark:text-zinc-100">Marcas personales</h3>
                 <p class="text-sm text-neutral-600 dark:text-zinc-400">
-                    Registra tu mejor marca en cada prueba oficial con formato cronómetro.
+                    Añade cada tiempo que hagas en las pruebas oficiales y sigue tu progreso.
                 </p>
             </div>
             <p class="text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-zinc-400">
@@ -131,8 +141,8 @@ async function saveRow(row) {
         </div>
 
         <div v-else class="mt-5 overflow-x-auto rounded-2xl border border-neutral-200 dark:border-zinc-800">
-            <table class="min-w-full divide-y divide-neutral-200 dark:divide-neutral-800">
-                <thead class="bg-neutral-50 dark:bg-zinc-900">
+            <table class="block min-w-full divide-y md:table divide-neutral-200 dark:divide-neutral-800">
+                <thead class="hidden bg-neutral-50 dark:bg-zinc-900 md:table-header-group">
                     <tr>
                         <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-zinc-400">Prueba</th>
                         <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-zinc-400">Distancia / Estructura</th>
@@ -140,15 +150,15 @@ async function saveRow(row) {
                         <th class="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-zinc-400">Acciones</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-neutral-200 bg-white dark:divide-zinc-800 dark:bg-zinc-950">
-                    <tr v-for="row in rows" :key="row.id" class="align-top">
-                        <td class="px-4 py-4">
+                <tbody class="block divide-y md:table-row-group divide-neutral-200 bg-white dark:divide-zinc-800 dark:bg-zinc-950">
+                    <tr v-for="row in rows" :key="row.id" class="block p-4 align-top md:table-row md:p-0">
+                        <td class="block md:table-cell md:px-4 md:py-4">
                             <p class="text-sm font-semibold text-neutral-900 dark:text-zinc-100">{{ row.name }}</p>
                         </td>
-                        <td class="px-4 py-4 text-sm text-neutral-600 dark:text-zinc-400">
+                        <td class="mt-0.5 block text-sm md:table-cell md:px-4 md:py-4 text-neutral-600 dark:text-zinc-400">
                             {{ row.structure }}
                         </td>
-                        <td class="px-4 py-4">
+                        <td class="mt-2 block md:table-cell md:px-4 md:py-4">
                             <div v-if="editingTestId === row.id" class="max-w-[180px] space-y-2">
                                 <input
                                     :value="drafts[row.id]"
@@ -156,7 +166,16 @@ async function saveRow(row) {
                                     inputmode="numeric"
                                     placeholder="00:00.00"
                                     class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-300 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
-                                    @input="updateDraft(row.id, $event.target.value)"
+                                    @input="updateDraft(row.id, $event.target)"
+                                    @blur="drafts[row.id] = completeChrono(drafts[row.id])"
+                                    @keydown.enter.prevent="saveRow(row)"
+                                >
+                                <input
+                                    v-model="draftDate"
+                                    type="date"
+                                    :max="todayKey()"
+                                    aria-label="Fecha del tiempo"
+                                    class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-300 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:[color-scheme:dark]"
                                 >
                                 <p v-if="rowErrors[row.id]" class="text-xs font-medium text-red-600 dark:text-red-400">
                                     {{ rowErrors[row.id] }}
@@ -167,12 +186,12 @@ async function saveRow(row) {
                                     {{ row.personal_best?.time ?? 'Sin registrar' }}
                                 </p>
                                 <p v-if="row.personal_best?.recorded_at" class="mt-1 text-xs text-neutral-500 dark:text-zinc-400">
-                                    Actualizado: {{ row.personal_best.recorded_at }}
+                                    {{ formatDate(row.personal_best.recorded_at) }}
                                 </p>
                             </div>
                         </td>
-                        <td class="px-4 py-4">
-                            <div v-if="canEdit && row.can_edit" class="flex justify-end gap-2">
+                        <td class="mt-3 block md:table-cell md:px-4 md:py-4">
+                            <div v-if="canEdit && row.can_edit" class="flex gap-2 md:justify-end">
                                 <template v-if="editingTestId === row.id">
                                     <button
                                         type="button"
@@ -191,19 +210,25 @@ async function saveRow(row) {
                                         {{ savingTestId === row.id ? 'Guardando...' : 'Guardar' }}
                                     </button>
                                 </template>
+                                <template v-else>
                                 <button
-                                    v-else
+                                    v-if="row.records_count > 0"
                                     type="button"
-                                    class="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 dark:border-blue-900/30 dark:bg-blue-900/20 dark:text-blue-400 dark:hover:bg-blue-900/30"
+                                    class="whitespace-nowrap rounded-lg border border-neutral-300 px-3 py-2 text-xs font-semibold text-neutral-700 transition hover:bg-neutral-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                                    @click="openHistory(row)"
+                                >
+                                    Ver progreso ({{ row.records_count }})
+                                </button>
+                                <button
+                                    type="button"
+                                    class="inline-flex whitespace-nowrap items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 dark:border-blue-900/30 dark:bg-blue-900/20 dark:text-blue-400 dark:hover:bg-blue-900/30"
                                     @click="beginEdit(row)"
                                 >
-                                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232 18.768 8.768M9 11l6.768-6.768a2.5 2.5 0 1 1 3.536 3.536L12.536 14.536A4 4 0 0 1 10.8 15.56L7 17l1.44-3.8a4 4 0 0 1 1.024-1.736Z" />
-                                    </svg>
-                                    Editar
+                                    + Añadir tiempo
                                 </button>
+                                </template>
                             </div>
-                            <span v-else class="block text-right text-xs font-medium text-neutral-400 dark:text-zinc-400">Solo lectura</span>
+                            <span v-else class="block text-xs md:text-right font-medium text-neutral-400 dark:text-zinc-400">Solo lectura</span>
                         </td>
                     </tr>
                 </tbody>
@@ -228,23 +253,14 @@ async function saveRow(row) {
                 <p class="text-sm font-semibold">{{ toast.message }}</p>
             </div>
         </transition>
+
+        <MarksHistoryModal
+            :show="showHistory"
+            :test="historyTest"
+            :user-id="userId"
+            :can-edit="canEdit"
+            @close="showHistory = false"
+            @changed="applyBest(historyTest.id, $event)"
+        />
     </div>
 </template>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

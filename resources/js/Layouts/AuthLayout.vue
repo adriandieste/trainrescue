@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { forgetPushSync } from '@/utils/push';
 
 const layoutRef = ref(null);
 const layoutScale = ref(1);
@@ -17,6 +18,8 @@ const recalculateScale = () => {
 };
 
 onMounted(() => {
+    // Sin sesión: el siguiente que entre tendrá que vincular los avisos a su cuenta.
+    forgetPushSync();
     recalculateScale();
     window.addEventListener('resize', recalculateScale);
 });

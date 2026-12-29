@@ -1,6 +1,7 @@
 // Service worker de Train & Rescue.
 // - Los recursos compilados de Vite (/build/*) llevan hash en el nombre: se sirven desde caché.
 // - Iconos, imágenes y fuentes: caché con actualización en segundo plano.
+// - Avisos (push): muestra la notificación y, al tocarla, abre la página que indica.
 // - Las páginas y las peticiones de Inertia van siempre a la red (los datos dependen de la sesión);
 //   si no hay conexión, se muestra la página offline.
 
@@ -8,6 +9,9 @@ const VERSION = 'v1';
 const STATIC_CACHE = `trainrescue-static-${VERSION}`;
 const RUNTIME_CACHE = `trainrescue-runtime-${VERSION}`;
 const OFFLINE_URL = '/offline.html';
+
+// Con el servidor de desarrollo de Vite se registra como /sw.js?dev: solo avisos, sin caché.
+const DEV = new URL(self.location.href).searchParams.has('dev');
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
@@ -34,6 +38,8 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+    if (DEV) return;
+
     const { request } = event;
 
     if (request.method !== 'GET') return;
@@ -66,6 +72,38 @@ self.addEventListener('fetch', (event) => {
     ) {
         event.respondWith(staleWhileRevalidate(request));
     }
+});
+
+self.addEventListener('push', (event) => {
+    let message = {};
+    try {
+        message = event.data?.json() ?? {};
+    } catch {
+        message = {};
+    }
+
+    const { title = 'Train & Rescue', ...options } = message;
+    event.waitUntil(self.registration.showNotification(title, { icon: '/icons/icon-192.png', ...options }));
+});
+
+self.addEventListener('notificationclick', (event) => {
+    event.notification.close();
+
+    const target = new URL(event.notification.data?.url ?? '/dashboard', self.location.origin);
+    if (target.origin !== self.location.origin) return;
+
+    event.waitUntil(
+        self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (windows) => {
+            const open = windows[0];
+            if (open) {
+                await open.focus();
+                // Falla si la pestaña no está controlada por este service worker.
+                const moved = await open.navigate(target.href).catch(() => null);
+                if (moved) return;
+            }
+            await self.clients.openWindow(target.href);
+        }),
+    );
 });
 
 async function cacheFirst(request) {

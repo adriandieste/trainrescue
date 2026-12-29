@@ -7,6 +7,7 @@ use App\Models\CustomExercise;
 use App\Models\PredefinedExercise;
 use App\Models\User;
 use App\Models\Workout;
+use App\Support\ExerciseMaterials;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Schema;
@@ -53,7 +54,7 @@ class ExerciseLibraryController extends Controller
                 'name' => $exercise->name,
                 'category' => 'personalizado',
                 'technical_description' => $exercise->description,
-                'materials' => $this->parseMaterials($exercise->materials),
+                'materials' => ExerciseMaterials::parse($exercise->materials),
                 'video_url' => $exercise->video_url,
                 'source' => 'custom',
                 'default_sets' => $exercise->default_sets ?? 3,
@@ -345,19 +346,6 @@ class ExerciseLibraryController extends Controller
         return redirect()
             ->route('exercises.library')
             ->with('success', 'Ejercicio personalizado eliminado correctamente.');
-    }
-
-    private function parseMaterials(?string $materials): array
-    {
-        if (! $materials) {
-            return [];
-        }
-
-        return collect(preg_split('/[,\n]+/', $materials) ?: [])
-            ->map(fn (string $item) => trim($item))
-            ->filter()
-            ->values()
-            ->all();
     }
 
     private function isUsedInWorkout(int $customExerciseId): bool

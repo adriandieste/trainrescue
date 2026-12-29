@@ -2,25 +2,33 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CompletarWorkoutRequest;
 use App\Models\ClubInvitation;
 use App\Models\ClubJoinRequest;
 use App\Models\User;
 use App\Models\Workout;
+use App\Models\WorkoutCompletion;
+use App\Models\WorkoutExercise;
 use App\Support\AttendanceStats;
+use App\Support\ChronoTime;
+use App\Support\ExerciseMaterials;
 use App\Notifications\WorkoutAsignadoNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class DashboardController extends Controller
 {
-    public function index(Request $request): Response
+    public function index(Request $request): Response|RedirectResponse
     {
         $user = $request->user()->load('club');
+
+        // Llegó con un enlace de club y ya ha terminado de registrarse.
+        if ($user->rol !== null && $user->pending_club_code) {
+            return redirect()->route('clubs.join.show', ['code' => $user->pending_club_code]);
+        }
 
         // Usuario sin rol: mostrar pantalla de espera mientras el modal de onboarding
         // recoge su elección (mustSelectRole=true se comparte via HandleInertiaRequests)
@@ -144,6 +152,8 @@ class DashboardController extends Controller
                 'pendingInvitations'  => $pendingInvitations,
                 'searchResults'       => $searchResults,
                 'filters'             => ['search' => $search],
+                'inviteUrl'           => $members ? $user->club->inviteUrl() : null,
+                'recentFeedback'      => $this->recentFeedback($user),
             ]);
         }
 
@@ -186,51 +196,14 @@ class DashboardController extends Controller
 
             $entrenamientos = [];
             $entrenamientoHoy = null;
-            if ($user->club_id && Schema::hasTable('workouts') && Schema::hasTable('workout_exercises')) {
-                $supportsTemplates   = Schema::hasColumn('workouts', 'is_template');
-                $supportsAssignments = Schema::hasTable('workout_assignments');
-                $supportsCompletions = Schema::hasTable('workout_completions');
-
-                $completedWorkoutIds = $supportsCompletions
-                    ? DB::table('workout_completions')
-                        ->where('user_id', $user->id)
-                        ->pluck('workout_id')
-                        ->map(fn ($id) => (int) $id)
-                        ->all()
-                    : [];
-
-                $visibleWorkoutsQuery = Workout::with(['exercises.predefinedExercise', 'exercises.customExercise'])
-                    ->where(function ($query) use ($user, $supportsAssignments) {
-                        // Workouts de todo el club
-                        $query->where(function ($q) use ($user) {
-                            $q->where('club_id', $user->club_id)
-                              ->where('target_scope', 'club');
-                        });
-                        // Workouts de grupo donde este atleta está asignado específicamente
-                        if ($supportsAssignments) {
-                            $query->orWhere(function ($q) use ($user) {
-                                $q->where('target_scope', 'grupo')
-                                  ->whereHas('assignedUsers', fn ($rel) => $rel->where('users.id', $user->id));
-                            });
-                        }
-                    })
-                    ->when($supportsTemplates, fn ($query) => $query->where('is_template', false));
-
-                $entrenamientos = (clone $visibleWorkoutsQuery)
-                    ->orderBy('workout_date', 'asc')
-                    ->get()
-                    ->map(fn (Workout $workout) => $this->mapWorkoutForAtletaDashboard($workout, $completedWorkoutIds))
-                    ->all();
-
-                $entrenamientoHoyModel = (clone $visibleWorkoutsQuery)
-                    ->whereDate('workout_date', Carbon::today())
-                    ->orderByDesc('created_at')
+            if ($user->club_id) {
+                $entrenamientos = $this->workoutsForAthlete($user);
+                $entrenamientoHoy = collect($entrenamientos)
+                    ->where('workout_date', $this->today())
+                    ->sortByDesc('id')
                     ->first();
-
-                $entrenamientoHoy = $entrenamientoHoyModel
-                    ? $this->mapWorkoutForAtletaDashboard($entrenamientoHoyModel, $completedWorkoutIds)
-                    : null;
             }
+
             return Inertia::render('DashboardAtleta', [
                 'invitationsTitle'   => 'Invitaciones',
                 'pendingInvitations' => $pendingInvitations,
@@ -243,7 +216,7 @@ class DashboardController extends Controller
         abort(403, 'Acceso denegado: Rol no reconocido.');
     }
 
-    public function markWorkoutCompleted(Request $request, Workout $workout): RedirectResponse
+    public function markWorkoutCompleted(CompletarWorkoutRequest $request, Workout $workout): RedirectResponse
     {
         $user = $request->user();
 
@@ -255,56 +228,138 @@ class DashboardController extends Controller
             return redirect()->route('dashboard')->with('error', 'No perteneces a un club.');
         }
 
-        if (! Schema::hasTable('workout_completions')) {
-            return redirect()->route('dashboard')->with('error', 'El seguimiento de cumplimiento no está disponible todavía.');
-        }
-
-        $supportsTemplates = Schema::hasColumn('workouts', 'is_template');
-        $supportsAssignments = Schema::hasTable('workout_assignments');
-
         $visibleWorkout = Workout::query()
+            ->visibleTo($user)
             ->whereKey($workout->id)
-            ->whereDate('workout_date', '<=', Carbon::today())
-            ->where(function ($query) use ($user, $supportsAssignments) {
-                $query->where(function ($q) use ($user) {
-                    $q->where('club_id', $user->club_id)
-                      ->where('target_scope', 'club');
-                });
-
-                if ($supportsAssignments) {
-                    $query->orWhere(function ($q) use ($user) {
-                        $q->where('target_scope', 'grupo')
-                          ->whereHas('assignedUsers', fn ($rel) => $rel->where('users.id', $user->id));
-                    });
-                }
-            })
-            ->when($supportsTemplates, fn ($query) => $query->where('is_template', false))
+            ->whereDate('workout_date', '<=', $this->today())
+            ->with(['exercises.predefinedExercise', 'exercises.customExercise' => fn ($query) => $query->withTrashed()])
             ->first();
 
         if (! $visibleWorkout) {
             return redirect()->route('dashboard')->with('error', 'No puedes marcar este entrenamiento como completado.');
         }
 
-        DB::table('workout_completions')->updateOrInsert(
-            [
-                'user_id' => $user->id,
-                'workout_id' => $visibleWorkout->id,
-            ],
-            [
-                'completed_at' => now(),
-                'updated_at' => now(),
-                'created_at' => now(),
-            ]
-        );
+        $completion = WorkoutCompletion::firstOrNew([
+            'user_id' => $user->id,
+            'workout_id' => $visibleWorkout->id,
+        ]);
+        $alreadyCompleted = $completion->exists;
+        $completion->completed_at ??= now();
 
-        return redirect()->route('dashboard')->with('success', 'Entrenamiento marcado como completado.');
+        // Volver a marcarlo sin enviar valoración no borra la que ya hubiera.
+        $validated = $request->validated();
+        foreach (['effort', 'comment'] as $field) {
+            if (array_key_exists($field, $validated)) {
+                $completion->{$field} = $validated[$field];
+            }
+        }
+        if (array_key_exists('times', $validated)) {
+            $completion->times = $this->timesByExercise($visibleWorkout, $validated['times'] ?? []);
+        }
+
+        $completion->save();
+
+        return redirect()->back(fallback: route('dashboard'))->with('success', $alreadyCompleted
+            ? 'Valoración guardada.'
+            : 'Entrenamiento marcado como completado.');
     }
 
-    private function mapWorkoutForAtletaDashboard(Workout $workout, array $completedWorkoutIds = []): array
+    /**
+     * Los tiempos se guardan con el nombre del ejercicio porque, al editar un entreno, sus líneas se vuelven a crear.
+     *
+     * @param array<int, array{position: int, values: array<int, ?string>}> $times
+     * @return array<int, array{position: int, name: string, values: array<int, ?int>}>|null
+     */
+    private function timesByExercise(Workout $workout, array $times): ?array
+    {
+        $lines = $workout->exercises->values();
+
+        return collect($times)
+            ->filter(fn (array $line) => $lines->has((int) $line['position'])
+                && collect($line['values'])->filter()->isNotEmpty())
+            ->map(fn (array $line): array => [
+                'position' => (int) $line['position'],
+                'name' => $this->exerciseName($lines[(int) $line['position']]),
+                'values' => array_map(
+                    fn (?string $value) => $value ? ChronoTime::toCentiseconds($value) : null,
+                    array_values($line['values']),
+                ),
+            ])
+            ->unique('position')
+            ->sortBy('position')
+            ->values()
+            ->all() ?: null;
+    }
+
+    /** Día actual de los usuarios: a medianoche en España el servidor (UTC) sigue en el día anterior. */
+    private function today(): string
+    {
+        return now(config('app.local_timezone'))->toDateString();
+    }
+
+    private function exerciseName(WorkoutExercise $line): string
+    {
+        return $line->predefinedExercise?->name ?? $line->customExercise?->name ?? 'Ejercicio';
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function workoutsForAthlete(User $user): array
+    {
+        $completions = WorkoutCompletion::where('user_id', $user->id)->get()->keyBy('workout_id');
+
+        return Workout::query()
+            ->visibleTo($user)
+            ->with([
+                'exercises.predefinedExercise',
+                // Un ejercicio que el entrenador ya ha borrado sigue formando parte del entreno.
+                'exercises.customExercise' => fn ($query) => $query->withTrashed(),
+            ])
+            ->orderBy('workout_date')
+            ->get()
+            ->map(fn (Workout $workout) => $this->mapWorkoutForAtletaDashboard($workout, $completions->get($workout->id)))
+            ->all();
+    }
+
+    /**
+     * Últimas valoraciones de los socorristas del club, para el inicio del entrenador.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function recentFeedback(User $trainer): array
+    {
+        if (! $trainer->club_id) {
+            return [];
+        }
+
+        return WorkoutCompletion::query()
+            ->withFeedback()
+            ->whereHas('workout', fn ($query) => $query->where('club_id', $trainer->club_id))
+            ->whereHas('user', fn ($query) => $query
+                ->where('club_id', $trainer->club_id)
+                ->whereIn('rol', ['socorrista', 'atleta']))
+            ->with(['workout:id,title,workout_date', 'user:id,name'])
+            ->latest('updated_at')
+            ->limit(5)
+            ->get()
+            ->map(fn (WorkoutCompletion $completion): array => [
+                'id' => $completion->id,
+                'athlete' => $completion->user->name,
+                'workout_id' => $completion->workout_id,
+                'workout_title' => $completion->workout->title,
+                'effort' => $completion->effort,
+                'comment' => $completion->comment,
+                'has_times' => $completion->times !== null,
+            ])
+            ->all();
+    }
+
+    private function mapWorkoutForAtletaDashboard(Workout $workout, ?WorkoutCompletion $completion): array
     {
         $workoutDate = $workout->workout_date?->format('Y-m-d');
-        $today = Carbon::today()->format('Y-m-d');
-        $isCompleted = in_array((int) $workout->id, $completedWorkoutIds, true);
+        $today = $this->today();
+        $isCompleted = $completion !== null;
 
         $completionStatus = 'future';
         if ($isCompleted && $workoutDate && $workoutDate <= $today) {
@@ -320,10 +375,8 @@ class DashboardController extends Controller
             'workout_date_formatted' => $workout->workout_date?->format('d/m/Y'),
             'is_completed'           => $isCompleted,
             'completion_status'      => $completionStatus,
+            'feedback'               => $completion?->feedback(),
             'exercises'              => $workout->exercises->map(function ($line) {
-                $name = $line->predefinedExercise?->name
-                    ?? $line->customExercise?->name
-                    ?? 'Ejercicio';
                 $label = $line->sets . ' x';
                 if ($line->meters) {
                     $label .= ' ' . $line->meters . 'm';
@@ -334,7 +387,12 @@ class DashboardController extends Controller
                     $label .= ' — Descanso: ' . $line->rest_seconds . 's';
                 }
                 return [
-                    'name'         => $name,
+                    'name'         => $this->exerciseName($line),
+                    'description'  => $line->predefinedExercise?->technical_description ?? $line->customExercise?->description,
+                    'materials'    => $line->predefinedExercise
+                        ? ($line->predefinedExercise->materials ?? [])
+                        : ExerciseMaterials::parse($line->customExercise?->materials),
+                    'video_url'    => $line->customExercise?->video_url,
                     'sets'         => $line->sets,
                     'meters'       => $line->meters,
                     'rest_seconds' => $line->rest_seconds,
@@ -378,45 +436,7 @@ class DashboardController extends Controller
             return Inertia::render('CalendarioAtleta', ['entrenamientos' => []]);
         }
 
-        $entrenamientos = [];
-        if (Schema::hasTable('workouts') && Schema::hasTable('workout_exercises')) {
-            $supportsTemplates   = Schema::hasColumn('workouts', 'is_template');
-            $supportsAssignments = Schema::hasTable('workout_assignments');
-            $supportsCompletions = Schema::hasTable('workout_completions');
-
-            $completedWorkoutIds = $supportsCompletions
-                ? DB::table('workout_completions')
-                    ->where('user_id', $user->id)
-                    ->pluck('workout_id')
-                    ->map(fn ($id) => (int) $id)
-                    ->all()
-                : [];
-
-            $visibleWorkoutsQuery = Workout::with(['exercises.predefinedExercise', 'exercises.customExercise'])
-                ->where(function ($query) use ($user, $supportsAssignments) {
-                    // Workouts de todo el club
-                    $query->where(function ($q) use ($user) {
-                        $q->where('club_id', $user->club_id)
-                          ->where('target_scope', 'club');
-                    });
-                    // Workouts de grupo donde este atleta está asignado específicamente
-                    if ($supportsAssignments) {
-                        $query->orWhere(function ($q) use ($user) {
-                            $q->where('target_scope', 'grupo')
-                              ->whereHas('assignedUsers', fn ($rel) => $rel->where('users.id', $user->id));
-                        });
-                    }
-                })
-                ->when($supportsTemplates, fn ($query) => $query->where('is_template', false));
-
-            $entrenamientos = (clone $visibleWorkoutsQuery)
-                ->orderBy('workout_date', 'asc')
-                ->get()
-                ->map(fn (Workout $workout) => $this->mapWorkoutForAtletaDashboard($workout, $completedWorkoutIds))
-                ->all();
-        }
-
-        return Inertia::render('CalendarioAtleta', ['entrenamientos' => $entrenamientos]);
+        return Inertia::render('CalendarioAtleta', ['entrenamientos' => $this->workoutsForAthlete($user)]);
     }
 
     public function entrenamientosIndex(Request $request): Response
@@ -431,44 +451,6 @@ class DashboardController extends Controller
             return Inertia::render('Ejercicios/EntrenosSocorrista', ['entrenamientos' => []]);
         }
 
-        $entrenamientos = [];
-        if (Schema::hasTable('workouts') && Schema::hasTable('workout_exercises')) {
-            $supportsTemplates   = Schema::hasColumn('workouts', 'is_template');
-            $supportsAssignments = Schema::hasTable('workout_assignments');
-            $supportsCompletions = Schema::hasTable('workout_completions');
-
-            $completedWorkoutIds = $supportsCompletions
-                ? DB::table('workout_completions')
-                    ->where('user_id', $user->id)
-                    ->pluck('workout_id')
-                    ->map(fn ($id) => (int) $id)
-                    ->all()
-                : [];
-
-            $visibleWorkoutsQuery = Workout::with(['exercises.predefinedExercise', 'exercises.customExercise'])
-                ->where(function ($query) use ($user, $supportsAssignments) {
-                    // Workouts de todo el club
-                    $query->where(function ($q) use ($user) {
-                        $q->where('club_id', $user->club_id)
-                          ->where('target_scope', 'club');
-                    });
-                    // Workouts de grupo donde este atleta está asignado específicamente
-                    if ($supportsAssignments) {
-                        $query->orWhere(function ($q) use ($user) {
-                            $q->where('target_scope', 'grupo')
-                              ->whereHas('assignedUsers', fn ($rel) => $rel->where('users.id', $user->id));
-                        });
-                    }
-                })
-                ->when($supportsTemplates, fn ($query) => $query->where('is_template', false));
-
-            $entrenamientos = (clone $visibleWorkoutsQuery)
-                ->orderBy('workout_date', 'asc')
-                ->get()
-                ->map(fn (Workout $workout) => $this->mapWorkoutForAtletaDashboard($workout, $completedWorkoutIds))
-                ->all();
-        }
-
-        return Inertia::render('Ejercicios/EntrenosSocorrista', ['entrenamientos' => $entrenamientos]);
+        return Inertia::render('Ejercicios/EntrenosSocorrista', ['entrenamientos' => $this->workoutsForAthlete($user)]);
     }
 }

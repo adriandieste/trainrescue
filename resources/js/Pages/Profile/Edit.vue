@@ -3,6 +3,7 @@ import { computed, ref } from 'vue';
 import GeneralLayout from '@/Layouts/GeneralLayout.vue';
 import ClubTimesPanel from './Partials/ClubTimesPanel.vue';
 import PersonalBestsTable from './Partials/PersonalBestsTable.vue';
+import PushNotificationsCard from '@/Components/PushNotificationsCard.vue';
 import DeleteUserForm from './Partials/DeleteUserForm.vue';
 import UpdatePasswordForm from './Partials/UpdatePasswordForm.vue';
 import UpdateProfileInformationForm from './Partials/UpdateProfileInformationForm.vue';
@@ -29,7 +30,8 @@ const props = defineProps({
     },
 });
 
-const activeTab = ref('perfil');
+// El enlace «Avisos en el móvil» de la campana abre directamente los ajustes.
+const activeTab = ref(new URLSearchParams(usePage().url.split('?')[1]).get('tab') === 'ajustes' ? 'ajustes' : 'perfil');
 const isEntrenador = computed(() => props.userProfile.rol === 'entrenador');
 const roleLabel = computed(() => props.userProfile.role_label ?? (isEntrenador.value ? 'Entrenador' : 'Socorrista'));
 const attendanceRate = computed(() => Number(props.userProfile.attendance_rate ?? 0));
@@ -149,6 +151,7 @@ const userInitials = computed(() =>
                     v-if="!isEntrenador"
                     :tests="personalBestTests"
                     :can-edit="true"
+                    :user-id="authUser.id"
                 />
             </section>
 
@@ -162,6 +165,9 @@ const userInitials = computed(() =>
                     >
                         Cerrar Sesión
                     </Link>
+                </div>
+                <div v-if="!isEntrenador" id="avisos" class="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+                    <PushNotificationsCard class="max-w-xl" />
                 </div>
                 <div id="editar-perfil" class="rounded-2xl border border-neutral-200 bg-white p-4 sm:p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
                     <UpdateProfileInformationForm

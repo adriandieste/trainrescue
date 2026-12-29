@@ -3,6 +3,8 @@ import GeneralLayout from '@/Layouts/GeneralLayout.vue';
 import SocorristasClub from '@/Components/SocorristasClub.vue';
 import { Head, router, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
+import WorkoutExerciseDetail from '@/Components/WorkoutExerciseDetail.vue';
+import WorkoutFeedbackModal from '@/Components/WorkoutFeedbackModal.vue';
 const props = defineProps({
     entrenamientos: {
         type: Array,
@@ -45,9 +47,7 @@ function formatDate(dateStr) {
     return `${d}/${m}/${y}`;
 }
 
-function markWorkoutCompleted(workoutId) {
-    router.patch(route('workouts.complete', workoutId), {}, { preserveScroll: true });
-}
+const feedbackWorkout = ref(null);
 
 const todayKey = new Date().toISOString().split('T')[0];
 const todayWorkout = computed(() => props.entrenamientoHoy ?? null);
@@ -145,7 +145,7 @@ const todayWorkout = computed(() => props.entrenamientoHoy ?? null);
                                         {{ todayWorkout.exercises.length }} {{ todayWorkout.exercises.length === 1 ? 'ejercicio' : 'ejercicios' }} programados
                                     </p>
                                 </div>
-                                <div class="flex shrink-0 items-center gap-2">
+                                <div class="flex shrink-0 flex-wrap items-center gap-2">
                                     <!-- Ya completado -->
                                     <span
                                         v-if="todayWorkout.completion_status === 'completed'"
@@ -156,12 +156,20 @@ const todayWorkout = computed(() => props.entrenamientoHoy ?? null);
                                         </svg>
                                         Completado
                                     </span>
+                                    <button
+                                        v-if="todayWorkout.is_completed"
+                                        type="button"
+                                        class="inline-flex items-center rounded-lg border border-blue-200 bg-white px-3 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-50 dark:border-blue-900/30 dark:bg-zinc-900 dark:text-blue-400"
+                                        @click="feedbackWorkout = todayWorkout"
+                                    >
+                                        {{ todayWorkout.feedback ? 'Editar valoración' : 'Valorar' }}
+                                    </button>
                                     <!-- Pendiente de marcar -->
                                     <button
-                                        v-else
+                                        v-if="!todayWorkout.is_completed"
                                         type="button"
                                         class="inline-flex items-center rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700 dark:hover:bg-emerald-500"
-                                        @click="markWorkoutCompleted(todayWorkout.id)"
+                                        @click="feedbackWorkout = todayWorkout"
                                     >
                                         Marcar realizado
                                     </button>
@@ -202,14 +210,12 @@ const todayWorkout = computed(() => props.entrenamientoHoy ?? null);
                                     leave-to-class="opacity-0 -translate-y-2"
                                 >
                                     <div v-if="expandedTodayWorkout" class="mt-3 space-y-2 rounded-lg border border-blue-200 bg-white p-3 dark:border-blue-900/30 dark:bg-zinc-900">
-                                        <div
+                                        <WorkoutExerciseDetail
                                             v-for="(exercise, index) in todayWorkout.exercises"
                                             :key="index"
-                                            class="rounded bg-blue-50 p-2 dark:bg-blue-900/20"
-                                        >
-                                            <p class="text-xs font-semibold text-blue-900 dark:text-blue-400">{{ index + 1 }}. {{ exercise.name }}</p>
-                                            <p class="mt-0.5 text-xs text-blue-700 dark:text-blue-500">{{ exercise.load_label }}</p>
-                                        </div>
+                                            :exercise="exercise"
+                                            :number="index + 1"
+                                        />
                                     </div>
                                 </transition>
                             </div>
@@ -228,5 +234,7 @@ const todayWorkout = computed(() => props.entrenamientoHoy ?? null);
                 </div>
             </div>
         </div>
+
+        <WorkoutFeedbackModal :workout="feedbackWorkout" @close="feedbackWorkout = null" />
     </GeneralLayout>
 </template>

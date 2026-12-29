@@ -1,7 +1,8 @@
 <script setup>
 import GeneralLayout from '@/Layouts/GeneralLayout.vue';
-import { Head, router, useForm, usePage } from '@inertiajs/vue3';
+import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
+import { todayKey } from '@/utils/dates';
 import ExerciseForm from './Partials/ExerciseForm.vue';
 import ExerciseCard from './Partials/ExerciseCard.vue';
 import ExerciseDetailPanel from './Partials/ExerciseDetailPanel.vue';
@@ -1306,6 +1307,13 @@ function formatTargetScope(scope) {
                                 >
                                     Duplicar
                                 </button>
+                                <Link
+                                    v-if="hasClub && entrenamiento.target_scope !== 'personal' && entrenamiento.workout_date <= todayKey()"
+                                    :href="route('workouts.feedback', entrenamiento.id)"
+                                    class="rounded-md border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-300"
+                                >
+                                    Valoraciones
+                                </Link>
                             </div>
                         </article>
                     </div>

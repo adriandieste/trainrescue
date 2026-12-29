@@ -16,13 +16,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use App\Notifications\VerifyEmailNotification;
+use NotificationChannels\WebPush\HasPushSubscriptions;
 
 #[Fillable(['name', 'email', 'password', 'has_password', 'rol', 'age_category', 'club_id', 'club_joined_at', 'avatar', 'google_id', 'google_avatar', 'email_verified_at'])]
-#[Hidden(['password', 'remember_token'])]
+#[Hidden(['password', 'remember_token', 'pending_club_code'])]
 class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, HasPushSubscriptions, Notifiable;
 
     protected $attributes = [
         'has_password' => true,
@@ -36,6 +37,9 @@ class User extends Authenticatable implements MustVerifyEmail
                 $user->club_joined_at = $user->club_id ? now() : null;
             }
         });
+
+        // La relación es polimórfica, así que la base de datos no las borra en cascada.
+        static::deleting(fn (User $user) => $user->pushSubscriptions()->delete());
     }
 
     /**
@@ -89,6 +93,16 @@ class User extends Authenticatable implements MustVerifyEmail
     public function groups(): BelongsToMany
     {
         return $this->belongsToMany(Group::class, 'group_user');
+    }
+
+    public function isSocorrista(): bool
+    {
+        return in_array($this->rol, ['socorrista', 'atleta'], true);
+    }
+
+    public function personalBestRecords(): HasMany
+    {
+        return $this->hasMany(PersonalBestRecord::class);
     }
 
     public function personalBests(): HasMany

@@ -1,6 +1,6 @@
 <script setup>
 import Dropdown from '@/Components/Dropdown.vue';
-import { router, usePage } from '@inertiajs/vue3';
+import { Link, router, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 
 const page = usePage();
@@ -25,6 +25,14 @@ function markAsRead(id) {
 function markAllAsRead() {
     router.patch(route('notifications.mark-all-read'), {}, { preserveScroll: true });
 }
+
+const isSocorrista = computed(() => ['socorrista', 'atleta'].includes(page.props.auth?.user?.rol));
+const kindLabels = {
+    nuevo: 'Entreno nuevo',
+    fecha: 'Cambio de fecha',
+    actualizado: 'Entreno modificado',
+    recordatorio: 'Mañana entrenas',
+};
 </script>
 
 <template>
@@ -72,7 +80,7 @@ function markAllAsRead() {
                     <!-- Notificaciones de nuevos entrenamientos -->
                     <div v-if="workoutNotifs.length > 0">
                         <p class="px-1 pt-1 pb-1 text-[11px] font-bold uppercase tracking-wide text-orange-600 dark:text-orange-400">
-                            Nuevos entrenamientos
+                            Entrenamientos
                         </p>
                         <div
                             v-for="notif in workoutNotifs"
@@ -86,9 +94,10 @@ function markAllAsRead() {
                                     </svg>
                                 </span>
                                 <div>
+                                    <p class="text-[11px] font-medium text-orange-700 dark:text-orange-400">{{ kindLabels[notif.kind] ?? kindLabels.nuevo }}</p>
                                     <p class="text-xs font-semibold text-gray-900 dark:text-zinc-100">{{ notif.workout_title }}</p>
                                     <p class="mt-0.5 text-[11px] text-gray-500 dark:text-zinc-400">
-                                        <span v-if="notif.workout_date_formatted"> {{ notif.workout_date_formatted }} · </span>
+                                        <span v-if="notif.workout_date_formatted"><template v-if="notif.previous_date_formatted">{{ notif.previous_date_formatted }} → </template>{{ notif.workout_date_formatted }} · </span>
                                         {{ notif.created_at }}
                                     </p>
                                 </div>
@@ -138,6 +147,14 @@ function markAllAsRead() {
                             </div>
                         </div>
                     </div>
+
+                    <Link
+                        v-if="isSocorrista"
+                        :href="route('profile.edit', { tab: 'ajustes' })"
+                        class="block rounded-lg px-3 py-2 text-center text-xs font-semibold text-blue-600 hover:bg-gray-50 dark:text-blue-400 dark:hover:bg-zinc-900"
+                    >
+                        Avisos en el móvil
+                    </Link>
                 </div>
             </div>
         </template>

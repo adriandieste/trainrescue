@@ -2,6 +2,7 @@
 import GeneralLayout from '@/Layouts/GeneralLayout.vue';
 import { Head, router } from '@inertiajs/vue3';
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import WorkoutFeedbackModal from '@/Components/WorkoutFeedbackModal.vue';
 
 const props = defineProps({
     entrenamientos: {
@@ -98,9 +99,7 @@ function statusLabel(status) {
     return 'Futuro';
 }
 
-function markWorkoutCompleted(workoutId) {
-    router.patch(route('workouts.complete', workoutId), {}, { preserveScroll: true });
-}
+const feedbackWorkout = ref(null);
 
 watch(() => props.entrenamientos, () => {
     if (!calendarEventsByDate.value.has(selectedCalendarDate.value)) {
@@ -263,7 +262,7 @@ onUnmounted(() => {
 
                                     <div class="flex items-center gap-2">
                                         <a
-                                            :href="route('entrenamientos.index')"
+                                            :href="route('entrenamientos.index', { entreno: workout.id })"
                                             class="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 transition hover:bg-gray-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
                                         >
                                             Ver detalles
@@ -272,7 +271,7 @@ onUnmounted(() => {
                                             v-if="workout.completion_status !== 'completed' && workout.workout_date <= todayKey"
                                             type="button"
                                             class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700 dark:hover:bg-emerald-500"
-                                            @click="markWorkoutCompleted(workout.id)"
+                                            @click="feedbackWorkout = workout"
                                         >
                                             Marcar realizado
                                         </button>
@@ -284,6 +283,8 @@ onUnmounted(() => {
                 </div>
             </div>
         </div>
+
+        <WorkoutFeedbackModal :workout="feedbackWorkout" @close="feedbackWorkout = null" />
     </GeneralLayout>
 </template>
 

@@ -66,6 +66,9 @@ return [
 
     'timezone' => 'UTC',
 
+    // Zona horaria de los usuarios: decide qué día es "hoy" al registrar marcas y enviar recordatorios.
+    'local_timezone' => env('APP_LOCAL_TIMEZONE', 'Europe/Madrid'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration

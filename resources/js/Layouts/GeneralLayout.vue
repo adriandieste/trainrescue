@@ -3,7 +3,8 @@ import ApplicationLogo from '@/Components/ApplicationLogo.vue';
 import ClubInvitationsBell from '@/Components/ClubInvitationsBell.vue';
 import RolSelectionModal from '@/Components/RolSelectionModal.vue';
 import { Link, usePage } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { computed, onMounted } from 'vue';
+import { syncPush } from '@/utils/push';
 import { useTheme } from '@/Composables/useTheme';
 
 const page = usePage();
@@ -12,6 +13,10 @@ const isEntrenador = computed(() => page.props.auth?.user?.rol === 'entrenador')
 const mustSelectRole = computed(() => page.props.mustSelectRole === true);
 const calendarRoute = computed(() => isEntrenador.value ? route('calendar.index') : route('calendario.atleta'));
 const calendarActive = computed(() => route().current('calendar.*') || route().current('calendario.*'));
+
+onMounted(() => {
+    if (page.props.pushPublicKey) syncPush(page.props.auth.user.id);
+});
 </script>
 
 <template>

@@ -1,5 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
+import MarksHistoryModal from '@/Components/MarksHistoryModal.vue';
+import { formatDate } from '@/utils/dates';
 
 const props = defineProps({
     club: {
@@ -34,6 +36,13 @@ const viewMode = ref(props.filters.view_mode ?? 'ranking');
 const selectedTestId = ref(props.filters.test_id ? String(props.filters.test_id) : null);
 const selectedAthleteId = ref(props.filters.athlete_id ? String(props.filters.athlete_id) : null);
 const selectedGroupId = ref(props.filters.group_id ? String(props.filters.group_id) : 'all');
+
+// Progreso de un socorrista en una prueba (gráfica e historial).
+const history = ref({ show: false, test: null, athlete: null });
+
+function openHistory(test, athlete) {
+    history.value = { show: true, test, athlete };
+}
 
 const tests = computed(() => props.options.tests ?? []);
 const athletes = computed(() => props.options.athletes ?? []);
@@ -228,6 +237,7 @@ watch(viewMode, (mode) => {
                             <th class="px-4 py-3 text-left">Grupo</th>
                             <th class="px-4 py-3 text-left">Marca</th>
                             <th class="px-4 py-3 text-left">Registrada</th>
+                            <th class="px-4 py-3"><span class="sr-only">Progreso</span></th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-200 bg-white dark:divide-zinc-800 dark:bg-zinc-950">
@@ -263,7 +273,10 @@ watch(viewMode, (mode) => {
                             </td>
                             <td class="px-4 py-4 text-sm text-slate-600 dark:text-zinc-400">{{ formatGroupNames(row.athlete) }}</td>
                             <td class="px-4 py-4 font-semibold text-slate-900 dark:text-zinc-100">{{ row.time }}</td>
-                            <td class="px-4 py-4 text-sm text-slate-600 dark:text-zinc-400">{{ row.recorded_at ?? 'Sin fecha' }}</td>
+                            <td class="px-4 py-4 text-sm text-slate-600 dark:text-zinc-400">{{ formatDate(row.recorded_at) || 'Sin fecha' }}</td>
+                            <td class="px-4 py-4 text-right">
+                                <button type="button" class="whitespace-nowrap rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800" @click="openHistory(row.test, row.athlete)">Ver progreso</button>
+                            </td>
                         </tr>
                     </tbody>
                 </table>
@@ -299,6 +312,7 @@ watch(viewMode, (mode) => {
                             <th class="px-4 py-3 text-left">Estructura</th>
                             <th class="px-4 py-3 text-left">Marca personal</th>
                             <th class="px-4 py-3 text-left">Registrada</th>
+                            <th class="px-4 py-3"><span class="sr-only">Progreso</span></th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-200 bg-white dark:divide-zinc-800 dark:bg-zinc-950">
@@ -306,16 +320,22 @@ watch(viewMode, (mode) => {
                             <td class="px-4 py-4 font-semibold text-slate-900 dark:text-zinc-100">{{ row.name }}</td>
                             <td class="px-4 py-4 text-sm text-slate-600 dark:text-zinc-400">{{ row.structure }}</td>
                             <td class="px-4 py-4 font-semibold text-slate-900 dark:text-zinc-100">{{ row.personal_best?.time ?? 'Sin registrar' }}</td>
-                            <td class="px-4 py-4 text-sm text-slate-600 dark:text-zinc-400">{{ row.personal_best?.recorded_at ?? '-' }}</td>
+                            <td class="px-4 py-4 text-sm text-slate-600 dark:text-zinc-400">{{ formatDate(row.personal_best?.recorded_at) || '-' }}</td>
+                            <td class="px-4 py-4 text-right">
+                                <button v-if="row.personal_best" type="button" class="whitespace-nowrap rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800" @click="openHistory(row, selectedAthlete)">Ver progreso</button>
+                            </td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </section>
+
+        <MarksHistoryModal
+            :show="history.show"
+            :test="history.test"
+            :user-id="history.athlete?.id ?? null"
+            :athlete-name="history.athlete?.name ?? ''"
+            @close="history.show = false"
+        />
     </div>
 </template>
-
-
-
-
-
